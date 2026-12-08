@@ -1,0 +1,176 @@
+#:schema https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Sveltia CMS config for alexsage.com, served at /admin/.
+# Every save commits straight to main, and the deploy workflow publishes it.
+
+[backend]
+name = "github"
+repo = "NetSage/alexsage"
+branch = "main"
+# Cloudflare Worker running sveltia-cms-auth. Replace with your Worker URL.
+base_url = "https://sveltia-cms-auth.alexsmith-094.workers.dev"
+
+[backend.commit_messages]
+create = "Add {{collection}} {{slug}}"
+update = "Update {{collection}} {{slug}}"
+delete = "Delete {{collection}} {{slug}}"
+uploadMedia = "Upload {{path}}"
+deleteMedia = "Delete {{path}}"
+
+[output]
+# Leave empty optional fields (updated, description) out of front matter.
+omit_empty_optional_fields = true
+
+# Uploaded images: converted to WebP in the browser and capped at 1600 px, before
+# they're committed. The site.img component then publishes an 800 px copy.
+[media_libraries.default.config]
+max_file_size = 10_000_000
+slugify_filename = true
+
+[media_libraries.default.config.transformations.raster_image]
+format = "webp"
+quality = 85
+width = 1600
+height = 1600
+
+# ---------- Blog: content/blog/YYYY-MM-DD-slug/index.md ----------
+
+[[collections]]
+name = "blog"
+label = "Blog"
+label_singular = "Post"
+folder = "content/blog"
+path = "{{year}}-{{month}}-{{day}}-{{slug}}/index"
+media_folder = ""
+public_folder = ""
+format = "toml-frontmatter"
+extension = "md"
+create = true
+summary = "{{title}} · {{date | date('YYYY-MM-DD')}}{{draft | ternary(' · draft', '')}}"
+sortable_fields = ["date", "title"]
+
+[[collections.fields]]
+name = "title"
+label = "Title"
+widget = "string"
+
+[[collections.fields]]
+name = "date"
+label = "Date"
+widget = "datetime"
+type = "date"
+default = "{{now}}"
+
+[[collections.fields]]
+name = "updated"
+label = "Updated"
+widget = "datetime"
+type = "date"
+required = false
+
+[[collections.fields]]
+name = "description"
+label = "Description"
+widget = "text"
+required = false
+
+[[collections.fields]]
+name = "draft"
+label = "Draft"
+widget = "boolean"
+default = true
+hint = "Drafts are not on the site, but they are readable on GitHub."
+
+[[collections.fields]]
+name = "taxonomies"
+label = "Taxonomies"
+widget = "object"
+
+[[collections.fields.fields]]
+name = "tags"
+label = "Tags"
+widget = "list"
+required = false
+
+[[collections.fields]]
+name = "body"
+label = "Body"
+widget = "richtext"
+editor_components = ["site_img", "code-block", "table"]
+
+# ---------- Notes: content/notes/slug/index.md ----------
+
+[[collections]]
+name = "notes"
+label = "Notes"
+label_singular = "Note"
+folder = "content/notes"
+path = "{{slug}}/index"
+media_folder = ""
+public_folder = ""
+format = "toml-frontmatter"
+extension = "md"
+create = true
+summary = "{{title}} · {{extra.status}}{{draft | ternary(' · draft', '')}}"
+sortable_fields = ["updated", "date", "title"]
+
+[[collections.fields]]
+name = "title"
+label = "Title"
+widget = "string"
+
+[[collections.fields]]
+name = "description"
+label = "Description"
+widget = "text"
+required = false
+
+[[collections.fields]]
+name = "date"
+label = "Planted"
+widget = "datetime"
+type = "date"
+default = "{{now}}"
+
+[[collections.fields]]
+name = "updated"
+label = "Last tended"
+widget = "datetime"
+type = "date"
+default = "{{now}}"
+hint = "Set to today when you revise the note."
+
+[[collections.fields]]
+name = "draft"
+label = "Draft"
+widget = "boolean"
+default = true
+hint = "Drafts are not on the site, but they are readable on GitHub."
+
+[[collections.fields]]
+name = "taxonomies"
+label = "Taxonomies"
+widget = "object"
+
+[[collections.fields.fields]]
+name = "tags"
+label = "Tags"
+widget = "list"
+required = false
+
+[[collections.fields]]
+name = "extra"
+label = "Extra"
+widget = "object"
+
+[[collections.fields.fields]]
+name = "status"
+label = "Status"
+widget = "select"
+options = ["seedling", "budding", "evergreen"]
+default = "seedling"
+
+[[collections.fields]]
+name = "body"
+label = "Body"
+widget = "richtext"
+editor_components = ["site_img", "code-block", "table"]
