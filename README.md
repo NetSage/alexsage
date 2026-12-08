@@ -17,6 +17,18 @@ Requires the Zola version pinned as `ZOLA_VERSION` in
 
     zola serve
 
+## Editing in the browser (/admin)
+
+https://alexsage.com/admin/ runs [Sveltia CMS](https://sveltiacms.app/), loaded
+from unpkg (major version 5). Sign-in goes through a Cloudflare Worker running
+[sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) and a GitHub App
+installed on this repo only. Config: `static/admin/config.toml`. Every save
+commits to `main`, which deploys. New entries start as drafts.
+
+Images uploaded there are converted to WebP (max 1600 px) and stored in the
+post's folder. Insert them with the Image component, which writes the
+`site.img` shortcode; plain Markdown images won't show on the site.
+
 ## Manual deploy (if Actions is unavailable)
 
     NFSN_USER=... bash deploy.sh

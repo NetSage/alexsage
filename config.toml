@@ -10,9 +10,10 @@ default_language = "en"
 compile_sass = true
 build_search_index = false
 
-# Original images in content/ are NOT published. Posts show them through the
-# site.img component, which publishes a resized WebP copy instead.
-ignored_content = ["*.{jpg,jpeg,png,JPG,JPEG,PNG}"]
+# Original images in content/ are NOT published, including WebP uploads from
+# /admin. Posts show them through the site.img component, which publishes a
+# resized WebP copy instead.
+ignored_content = ["*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}"]
 
 generate_feeds = true
 feed_filenames = ["atom.xml"]
