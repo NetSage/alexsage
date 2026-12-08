@@ -7,7 +7,7 @@ name = "github"
 repo = "NetSage/alexsage"
 branch = "main"
 # Cloudflare Worker running sveltia-cms-auth. Replace with your Worker URL.
-base_url = "https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev"
+base_url = "https://sveltia-cms-auth.alexsmith-094.workers.dev"
 
 [backend.commit_messages]
 create = "Add {{collection}} {{slug}}"
