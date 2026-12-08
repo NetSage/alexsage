@@ -2,11 +2,17 @@
 # Sveltia CMS config for alexsage.com, served at /admin/.
 # Every save commits straight to main, and the deploy workflow publishes it.
 
+# Required site-wide default. Collections below override it to store each
+# post's images in its own folder. Files uploaded straight to the asset
+# library land here; ignored_content keeps them off the site.
+media_folder = "content/media"
+public_folder = "/media"
+
 [backend]
 name = "github"
 repo = "NetSage/alexsage"
 branch = "main"
-# Cloudflare Worker running sveltia-cms-auth. Replace with your Worker URL.
+# Cloudflare Worker running sveltia-cms-auth.
 base_url = "https://sveltia-cms-auth.alexsmith-094.workers.dev"
 
 [backend.commit_messages]
