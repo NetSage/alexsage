@@ -14,7 +14,8 @@
   <link rel="stylesheet" href="{{ get_url(path="style.css", cachebust=true) }}">
   <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path="atom.xml", trailing_slash=false) }}">
   <script>
-  // Theme toggle. The only JS on the site; everything works without it.
+  // Theme toggle. Everything works without it. The only other JS is the
+  // click-to-load comments script in the site.comments component.
   // Applies a saved choice before first paint, then adds the button to the nav.
   (function () {
     var root = document.documentElement;

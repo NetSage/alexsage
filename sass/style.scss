@@ -419,6 +419,26 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   a[rel="next"] { margin-left: auto; text-align: right; }
 }
 
+// ---------- Comments ----------
+
+.comments {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  h2 { margin-top: 0; }
+}
+.comments-note { @extend %meta; }
+.comments-load {
+  @extend %caps;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+  &:hover, &:focus-visible { border-color: var(--link); color: var(--link); }
+}
+#fastcomments-widget:focus { outline: none; }
+
 @media (min-width: $wide) {
   .article {
     display: grid;
@@ -426,12 +446,14 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
     grid-template-areas:
       "header header"
       "prose  aside"
+      "comments ."
       "pager  pager";
     column-gap: 3rem;
     align-items: start;
   }
   .article-header { grid-area: header; }
   .prose { grid-area: prose; }
+  .comments { grid-area: comments; }
   .pager { grid-area: pager; }
   .marginalia {
     grid-area: aside;
@@ -501,6 +523,6 @@ pre > code[data-name]::before {
 
 @media print {
   :root, :root[data-theme] { @include light; --bg: #fff; --bg-alt: #fff; }
-  .site-nav, .skip-link, .theme-toggle, .marginalia .toc, .pager, .heading-anchor { display: none; }
+  .site-nav, .skip-link, .theme-toggle, .marginalia .toc, .pager, .heading-anchor, .comments { display: none; }
   a { color: inherit; }
 }

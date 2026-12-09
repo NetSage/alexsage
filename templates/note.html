@@ -27,5 +27,11 @@
   <div class="prose">
     {{ page.content | safe }}
   </div>
+
+  {%- set fc_tenant = config.extra | get(key="fastcomments_tenant_id", default="") %}
+  {%- set fc_on = page.extra | get(key="comments", default=true) %}
+  {%- if fc_tenant and fc_on %}
+  {{<site.comments tenant={fc_tenant} url={page.permalink} url_id={page.path} />}}
+  {%- endif %}
 </article>
 {% endblock %}
