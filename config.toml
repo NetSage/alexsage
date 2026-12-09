@@ -38,4 +38,4 @@ dark_theme = "catppuccin-mocha"
 # comments off site-wide. To turn them off on one page, add to its front matter:
 #   [extra]
 #   comments = false
-fastcomments_tenant_id = ""
+fastcomments_tenant_id = "pwsLA_r4lUj"
