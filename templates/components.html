@@ -136,21 +136,50 @@ to plain elements.
     return root.dataset.theme ? root.dataset.theme === "dark" : mq.matches;
   }
 
+  // Selectors come from FastComments' default stylesheet ("Comment Widget
+  // Custom CSS Reference" in their custom styling guide). They need !important.
   function themeCSS() {
     var cs = getComputedStyle(root);
     var v = function (name) { return cs.getPropertyValue(name).trim(); };
-    var alt = v("--bg-alt"), text = v("--text"),
+    var bg = v("--bg"), alt = v("--bg-alt"), text = v("--text"),
         muted = v("--muted"), border = v("--border"), link = v("--link");
+    var I = "!important";
+    var rule = function (sel, decl) { return sel + "{" + decl.join(I + ";") + I + "}"; };
+    var buttons = ".fast-comments button,.fast-comments .button,.comment .fast-comments-reply," +
+      ".comment .edit-save,.comment-reply .auth-input .fast-comments-reply," +
+      ".comment-bottom .comment-vote-auth button,.comments-toggle";
     return [
-      "html,body{background:transparent!important;color:" + text + "!important}",
-      ".fast-comments,textarea,input{font-family:" + serif + "}",
-      "button,select{font-family:" + sans + "}",
-      "a{color:" + link + "}",
-      "textarea,input{background:" + alt + "!important;color:" + text + "!important;" +
-        "border:1px solid " + border + "!important;border-radius:0!important}",
-      "textarea:focus,input:focus{outline:2px solid " + link + ";outline-offset:1px}",
-      "::placeholder{color:" + muted + "}",
-      "hr{border-color:" + border + "}"
+      rule("html,body,.fast-comments", ["background:transparent"]),
+      ".fast-comments{--fc-input-border-color:" + border + ";--fc-input-border-color-focus:" + link +
+        ";--fc-input-border-radius:0;font-family:" + serif + ";font-size:15px;color:" + text + "}",
+      rule(".fast-comments textarea,.fast-comments input", ["background:" + alt, "color:" + text, "font-family:" + serif]),
+      rule(".fast-comments ::placeholder", ["color:" + muted]),
+      rule(buttons, ["background:transparent", "color:" + text, "border:1px solid " + border,
+        "border-radius:0", "box-shadow:none", "font-family:" + sans, "text-transform:uppercase",
+        "letter-spacing:0.14em", "font-size:12px"]),
+      rule(buttons.split(",").map(function (b) { return b + ":hover"; }).join(","),
+        ["border-color:" + link, "color:" + link]),
+      rule(".toolbar .t-btn,.comment-vote-options button,.comment-reply-start,.menu-btn",
+        ["border:none", "background:none", "box-shadow:none"]),
+      rule(".fast-comments a,.comment-text a", ["color:" + link]),
+      rule(".comment-text,.comment-text b>a,.commenter-name,.commenter-name a,.website-url," +
+        ".badges .badge,.toggle-replies>span>.count,.footer a,.footer .logo", ["color:" + text]),
+      rule(".commenter-name .label,.jump-link,.view-count,.toggle-replies,.search-section-header",
+        ["color:" + muted]),
+      rule(".comment>.inner>.comment-bottom,.footer:not(.empty),.select-dir-wrapper",
+        ["border-color:" + border]),
+      rule(".comment-text blockquote,.divider", ["border-color:" + border]),
+      rule(".card,.dropdown .items,.menu-content,.search-list,.search-list .cross,.comment .prompt",
+        ["background:" + bg, "color:" + text, "border-color:" + border, "box-shadow:none"]),
+      rule(".search-list .search-entry:hover,.search-list .search-entry.kb-select",
+        ["background:" + alt]),
+      rule(".sso-login-wrapper .sso-login,.fastcomments-message-wrapper .fastcomments-message",
+        ["background:" + alt, "color:" + text]),
+      rule(".fastcomments-message-wrapper .message-text a", ["color:" + link]),
+      rule(".comment .menu .menu-btn i,.comment-reply-top-bar .drop-label i", ["background:" + text]),
+      rule(".comment .avatar-wrapper,.comment-reply-top-bar .avatar", ["box-shadow:none"]),
+      rule(".comment .comment-text spoiler:not(:hover)", ["background:" + alt, "color:" + alt,
+        "border-color:" + border])
     ].join("");
   }
 
