@@ -29,6 +29,16 @@ Images uploaded there are converted to WebP (max 1600 px) and stored in the
 post's folder. Insert them with the Image component, which writes the
 `site.img` shortcode; plain Markdown images won't show on the site.
 
+## Comments
+
+Posts and notes get a comments section from
+[FastComments](https://fastcomments.com/) (Flex plan, guest commenting on).
+It's off until `fastcomments_tenant_id` is set in `config.toml` `[extra]`.
+Nothing loads from FastComments until a reader presses "Show comments". Turn
+comments off for one page with `comments = false` under `[extra]` in its front
+matter. Comments are tied to the page's path, so renaming a post's slug
+detaches its comments. Moderate in the FastComments dashboard.
+
 ## Manual deploy (if Actions is unavailable)
 
     NFSN_USER=... bash deploy.sh
