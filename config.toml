@@ -33,7 +33,7 @@ light_theme = "light-plus"
 dark_theme = "catppuccin-mocha"
 
 [extra]
-# FastComments tenant ID (FastComments dashboard > My Account > API/SSO).
+# FastComments tenant ID, shown at fastcomments.com/auth/my-account/api-secret.
 # Public, not a secret: it appears in every page's HTML. Leave empty to turn
 # comments off site-wide. To turn them off on one page, add to its front matter:
 #   [extra]
