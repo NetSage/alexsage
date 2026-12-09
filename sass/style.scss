@@ -441,7 +441,7 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
 // The site sets color-scheme light/dark; FastComments' page doesn't. Browsers
 // paint an opaque white backdrop behind an iframe whose color-scheme differs
 // from its parent's, so match the iframe's (normal) to keep it transparent.
-#fastcomments-widget iframe { color-scheme: normal; }
+#fastcomments-widget iframe { color-scheme: normal; background: var(--bg) !important; }
 
 @media (min-width: $wide) {
   .article {

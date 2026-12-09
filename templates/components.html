@@ -149,7 +149,9 @@ to plain elements.
       ".comment .edit-save,.comment-reply .auth-input .fast-comments-reply," +
       ".comment-bottom .comment-vote-auth button,.comments-toggle";
     return [
-      rule("html,body,.fast-comments", ["background:transparent"]),
+      // Paint the page colour inside the frame instead of relying on
+      // transparency, which some browsers (Android Chrome) ignore.
+      rule("html,body,body>div,.fast-comments", ["background:" + bg]),
       ".fast-comments{--fc-input-border-color:" + border + ";--fc-input-border-color-focus:" + link +
         ";--fc-input-border-radius:0;font-family:" + serif + ";font-size:15px;color:" + text + "}",
       rule(".fast-comments textarea,.fast-comments input", ["background:" + alt, "color:" + text, "font-family:" + serif]),
