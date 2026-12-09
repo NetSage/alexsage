@@ -156,7 +156,8 @@ to plain elements.
         ";--fc-input-border-radius:0;font-family:" + serif + ";font-size:15px;color:" + text + "}",
       rule(".fast-comments textarea,.fast-comments input", ["background:" + alt, "color:" + text, "font-family:" + serif]),
       rule(".fast-comments ::placeholder", ["color:" + muted]),
-      rule(buttons, ["background:transparent", "color:" + text, "border:1px solid " + border,
+      // Opaque: the Submit button sits on the reply box's bottom border.
+      rule(buttons, ["background:" + bg, "color:" + text, "border:1px solid " + border,
         "border-radius:0", "box-shadow:none", "font-family:" + sans, "text-transform:uppercase",
         "letter-spacing:0.14em", "font-size:12px"]),
       rule(buttons.split(",").map(function (b) { return b + ":hover"; }).join(","),
