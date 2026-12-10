@@ -231,19 +231,16 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
 
 // ---------- Layout ----------
 
+// Every page uses the same wide frame, so the header and footer don't change
+// width between pages. Posts and the home page split it into text + side
+// column; list pages use the full width.
 .site-header,
 .site-main,
 .site-footer {
   width: 100%;
-  max-width: calc(#{$measure} + 3rem);
+  max-width: calc(#{$measure} + #{$aside} + 6rem);
   margin: 0 auto;
   padding: 0 1.5rem;
-}
-
-.post .site-main,
-.note .site-main,
-.home .site-main {
-  max-width: calc(#{$measure} + #{$aside} + 6rem);
 }
 
 .site-header {
@@ -258,15 +255,6 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   // Rule drawn inside the side padding, so it lines up with the text and the
   // other dividers instead of overhanging them.
   background: linear-gradient(var(--border), var(--border)) center bottom / calc(100% - 3rem) 1px no-repeat;
-}
-
-.post .site-header,
-.note .site-header,
-.post .site-footer,
-.note .site-footer,
-.home .site-header,
-.home .site-footer {
-  max-width: calc(#{$measure} + #{$aside} + 6rem);
 }
 
 .site-title {
@@ -375,6 +363,9 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
 }
 
 .section-header { margin-bottom: 2rem; }
+// Keep any intro text on list pages and the 404 at reading width.
+.section-header > :not(h1),
+.not-found .site-main > p { max-width: $measure; }
 
 .recent { margin-bottom: 2.5rem; }
 .recent h2 { margin-top: 0; }
