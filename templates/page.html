@@ -2,7 +2,7 @@
 
 {% block title %}{{ page.title }} · {{ config.title }}{% endblock %}
 
-{% block meta %}<meta name="description" content="{{ page.description or config.description }}">{% endblock %}
+{% block meta %}{{<site.page_meta p={page} />}}{% endblock %}
 
 {% block body_class %}post{% endblock %}
 
@@ -26,6 +26,10 @@
   <div class="prose">
     {{ page.content | safe }}
   </div>
+
+  {%- if page.extra | get(key="share", default=true) %}
+  {{<site.share title={page.title} url={page.permalink} />}}
+  {%- endif %}
 
   {%- set fc_tenant = config.extra | get(key="fastcomments_tenant_id", default="") %}
   {%- set fc_on = page.extra | get(key="comments", default=true) %}

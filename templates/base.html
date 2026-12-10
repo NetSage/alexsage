@@ -5,8 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>{% block title %}{{ config.title }}{% endblock %}</title>
-  {% block meta %}<meta name="description" content="{{ config.description }}">{% endblock %}
   {% set here = current_path | default(value="") %}
+  {#- Posts and notes override this with site.page_meta (link previews). #}
+  {% block meta %}<meta name="description" content="{{ config.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.title }}">
+  <meta property="og:title" content="{{ config.title }}">
+  <meta property="og:description" content="{{ config.description }}">
+  {% if current_url | default(value="") %}<meta property="og:url" content="{{ current_url }}">{% endif %}
+  <meta name="twitter:card" content="summary">{% endblock %}
   {% if current_url | default(value="") %}<link rel="canonical" href="{{ current_url }}">{% endif %}
   <link rel="icon" href="{{ get_url(path="favicon.ico", trailing_slash=false) }}" sizes="32x32">
   <link rel="icon" href="{{ get_url(path="favicon.svg", trailing_slash=false) }}" type="image/svg+xml">
@@ -15,7 +22,8 @@
   <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path="atom.xml", trailing_slash=false) }}">
   <script>
   // Theme toggle. Everything works without it. The only other JS is the
-  // click-to-load comments script in the site.comments component.
+  // click-to-load comments script (site.comments) and the Share / Copy link
+  // buttons (site.share).
   // Applies a saved choice before first paint, then adds the button to the nav.
   // The button cycles auto -> the opposite of the OS -> the OS's own mode -> auto.
   // "auto" stores nothing, so the site follows the OS again.

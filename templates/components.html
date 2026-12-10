@@ -223,3 +223,103 @@ to plain elements.
 })();
 </script>
 {%- endcomponent site.comments %}
+
+{#
+Link-preview tags (Open Graph + a card hint) for a post or note, so a shared
+link shows the title, description and an optional image in chat apps, email
+clients, Bluesky, Mastodon, Reddit and so on. base.html has site-wide defaults
+for list pages.
+
+Optional per-page image, in the page's own folder:
+  [extra]
+  image = "cover.jpg"
+  image_alt = "What the image shows"
+It's published as a 1200x630 JPEG crop (about 100 KB, one per post that sets it).
+JPEG rather than WebP because some link-preview fetchers still reject WebP.
+#}
+{% component site.page_meta(p, kind: string = "article", @config) -%}
+{%- set desc = p.description or config.description %}
+<meta name="description" content="{{ desc }}">
+<meta property="og:type" content="{{ kind }}">
+<meta property="og:site_name" content="{{ config.title }}">
+<meta property="og:title" content="{{ p.title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ p.permalink }}">
+<meta property="og:locale" content="en_US">
+{%- if p.date %}
+<meta property="article:published_time" content="{{ p.date }}">
+{%- endif %}
+{%- if p.updated %}
+<meta property="article:modified_time" content="{{ p.updated }}">
+{%- endif %}
+{%- set src = p.extra | get(key="image", default="") %}
+{%- if src %}
+{%- set img = resize_image(path=(p.colocated_path or "") ~ src, width=1200, height=630, op="fill", format="jpg", quality=80) %}
+<meta property="og:image" content="{{ img.url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{%- set alt = p.extra | get(key="image_alt", default="") %}
+{%- if alt %}
+<meta property="og:image:alt" content="{{ alt }}">
+{%- endif %}
+<meta name="twitter:card" content="summary_large_image">
+{%- else %}
+<meta name="twitter:card" content="summary">
+{%- endif %}
+{%- endcomponent site.page_meta %}
+
+{#
+Share links at the end of a post or note. No third-party scripts, icons or
+counters: every link is a plain URL that opens the service's own compose page,
+so nothing is sent anywhere until the reader clicks.
+- More… (Web Share API: the device's own share sheet, covering texts and
+  installed apps) and Copy link appear only when JS and the browser API are
+  available. Everything else works without JS.
+- Mastodon goes through Share₂Fedi (s2f.kytta.dev), an open-source page that
+  asks the reader for their own instance; it also works for Misskey,
+  Friendica and other fediverse servers.
+Turn off on one page with:
+  [extra]
+  share = false
+#}
+{% component site.share(title: string, url: string) -%}
+{%- set t = title | urlencode_strict %}
+{%- set u = url | urlencode_strict %}
+{%- set tu = (title ~ " " ~ url) | urlencode_strict %}
+<section class="share" aria-labelledby="share-heading" data-title="{{ title }}" data-url="{{ url }}">
+  <h2 id="share-heading" class="share-label">Share</h2>
+  <ul class="share-list">
+    <li><a href="mailto:?subject={{ t }}&amp;body={{ u }}">Email</a></li>
+    <li class="share-js" hidden><button type="button" class="share-copy">Copy link</button></li>
+    <li><a href="https://bsky.app/intent/compose?text={{ tu }}" rel="nofollow noopener">Bluesky</a></li>
+    <li><a href="https://s2f.kytta.dev/?text={{ tu }}" rel="nofollow noopener">Mastodon</a></li>
+    <li><a href="https://www.reddit.com/submit?url={{ u }}&amp;title={{ t }}" rel="nofollow noopener">Reddit</a></li>
+    <li><a href="https://news.ycombinator.com/submitlink?u={{ u }}&amp;t={{ t }}" rel="nofollow noopener">Hacker News</a></li>
+    <li class="share-js" hidden><button type="button" class="share-native">More…</button></li>
+  </ul>
+  <p class="share-status" role="status"></p>
+</section>
+<script>
+(function () {
+  var box = document.currentScript.previousElementSibling;
+  var data = { title: box.dataset.title, url: box.dataset.url };
+  var status = box.querySelector(".share-status");
+  var show = function (sel) { box.querySelector(sel).parentNode.hidden = false; };
+  if (navigator.share) {
+    show(".share-native");
+    box.querySelector(".share-native").addEventListener("click", function () {
+      navigator.share(data).catch(function () {});
+    });
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    show(".share-copy");
+    box.querySelector(".share-copy").addEventListener("click", function () {
+      navigator.clipboard.writeText(data.url).then(function () {
+        status.textContent = "Link copied.";
+        setTimeout(function () { status.textContent = ""; }, 3000);
+      }, function () { status.textContent = "Couldn't copy. The address bar has the link."; });
+    });
+  }
+})();
+</script>
+{%- endcomponent site.share %}
