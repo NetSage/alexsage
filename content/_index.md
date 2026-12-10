@@ -3,6 +3,9 @@ title = "Home"
 
 [extra]
 about_heading = "About"
+# 480px WebP, shown at up to 240px.
+avatar = "avatar.webp"
+avatar_alt = "Illustrated portrait of Alex: a bearded man in a blue hooded jacket with a DAD name patch and a leafy cloak, holding a glowing staff topped with a game controller, with pixel-art mountains behind him."
 +++
 Hello,
 

@@ -33,6 +33,13 @@
 {%- if section.content %}
 <aside class="about" aria-labelledby="about-heading">
   <h2 id="about-heading">{{ section.extra | get(key="about_heading", default="About") }}</h2>
+  {%- set avatar = section.extra | get(key="avatar", default="") %}
+  {%- if avatar %}
+  {#- Source lives in content/ (CC BY with the rest of content). Only the
+      processed copy is published. #}
+  {%- set av = resize_image(path=avatar, width=480, height=480, op="fit", format="webp", quality=75) %}
+  <img class="about-avatar" src="{{ av.url }}" alt="{{ section.extra | get(key="avatar_alt", default="") }}" width="240" height="240" decoding="async">
+  {%- endif %}
   {{ section.content | safe }}
 </aside>
 {%- endif %}
