@@ -157,13 +157,14 @@ to plain elements.
       rule(".fast-comments textarea,.fast-comments input", ["background:" + alt, "color:" + text, "font-family:" + serif]),
       rule(".fast-comments ::placeholder", ["color:" + muted]),
       // Opaque: the Submit button sits on the reply box's bottom border.
-      rule(buttons, ["background:" + bg, "color:" + text, "border:1px solid " + border,
+      // background-color, not background: FastComments' icons are background images.
+      rule(buttons, ["background-color:" + bg, "color:" + text, "border:1px solid " + border,
         "border-radius:0", "box-shadow:none", "font-family:" + sans, "text-transform:uppercase",
         "letter-spacing:0.14em", "font-size:12px"]),
       rule(buttons.split(",").map(function (b) { return b + ":hover"; }).join(","),
         ["border-color:" + link, "color:" + link]),
       rule(".toolbar .t-btn,.comment-vote-options button,.comment-reply-start,.menu-btn",
-        ["border:none", "background:none", "box-shadow:none"]),
+        ["border:none", "background-color:transparent", "box-shadow:none"]),
       rule(".fast-comments a,.comment-text a", ["color:" + link]),
       rule(".comment-text,.comment-text b>a,.commenter-name,.commenter-name a,.website-url," +
         ".badges .badge,.toggle-replies>span>.count,.footer a,.footer .logo", ["color:" + text]),
