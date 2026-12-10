@@ -32,7 +32,7 @@
     column, like the marginalia on posts. Narrow screens: after the lists. #}
 {%- if section.content %}
 <aside class="about" aria-labelledby="about-heading">
-  <h2 id="about-heading">{{ section.extra | get(key="about_heading", default="About") }}</h2>
+  <h2 id="about-heading">{{ section.extra | get(key="about_heading", default="About Me") }}</h2>
   {%- set avatar = section.extra | get(key="avatar", default="") %}
   {%- if avatar %}
   {#- Source lives in content/ (CC BY with the rest of content). Only the

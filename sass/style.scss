@@ -357,20 +357,16 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   white-space: nowrap;
 }
 
-// Home page about column. Same column width and rules as post marginalia.
+// Home page about column. Same width as post marginalia; heading styled like
+// "Recent posts", with the rule under it like the entry lists.
 .about {
   font-size: 0.95rem;
   margin-bottom: 2.5rem;
-  padding: 0.75rem 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
 
   h2 {
-    @extend %caps;
-    font-variant: normal;
-    font-size: 1rem;
-    color: var(--muted);
-    margin: 0 0 0.4rem;
+    padding-bottom: 0.5em;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
   }
   p { margin: 0 0 0.75rem; }
   > :last-child { margin-bottom: 0; }
@@ -602,7 +598,7 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
     column-gap: 3rem;
     align-items: start;
   }
-  .about { border-bottom: 0; padding-top: 0.6rem; }
+  .about h2 { margin-top: 0; }
 
   .article {
     display: grid;
