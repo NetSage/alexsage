@@ -241,7 +241,8 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
 }
 
 .post .site-main,
-.note .site-main {
+.note .site-main,
+.home .site-main {
   max-width: calc(#{$measure} + #{$aside} + 6rem);
 }
 
@@ -262,7 +263,9 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
 .post .site-header,
 .note .site-header,
 .post .site-footer,
-.note .site-footer {
+.note .site-footer,
+.home .site-header,
+.home .site-footer {
   max-width: calc(#{$measure} + #{$aside} + 6rem);
 }
 
@@ -344,6 +347,35 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
 // ---------- Listings ----------
 
 .intro { margin-bottom: 2.5rem; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Home page about column. Same column width and rules as post marginalia.
+.about {
+  font-size: 0.95rem;
+  margin-bottom: 2.5rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+
+  h2 {
+    @extend %caps;
+    font-variant: normal;
+    font-size: 1rem;
+    color: var(--muted);
+    margin: 0 0 0.4rem;
+  }
+  p { margin: 0 0 0.75rem; }
+  > :last-child { margin-bottom: 0; }
+  img { display: block; border-radius: 2px; margin-bottom: 0.75rem; }
+}
 
 .section-header { margin-bottom: 2rem; }
 
@@ -563,6 +595,14 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
 #fastcomments-widget iframe { color-scheme: normal; background: var(--bg) !important; }
 
 @media (min-width: $wide) {
+  .home-grid {
+    display: grid;
+    grid-template-columns: minmax(0, $measure) $aside;
+    column-gap: 3rem;
+    align-items: start;
+  }
+  .about { border-bottom: 0; padding-top: 0.6rem; }
+
   .article {
     display: grid;
     grid-template-columns: minmax(0, $measure) $aside;
