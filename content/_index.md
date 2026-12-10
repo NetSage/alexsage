@@ -9,7 +9,9 @@ avatar_alt = "Illustrated portrait of Alex: a bearded man in a blue hooded jacke
 +++
 Hello,
 
-I'm Alex, a husband, father, and resident of Madison, WI. Welcome to my personal site. My blog will be whatever I feel like writing about. Most likely tech, internet, and gaming related, but I won't shy away from politics.
+I'm Alex, a husband, father, and resident of Madison, WI. Welcome to my personal site. 
+
+My blog will be whatever I feel like writing about. Most likely tech, internet, and gaming related, but I won't shy away from politics.
 
 The Notes section is for if I ever create guides or projects that I'll maintain over the long run.
 
