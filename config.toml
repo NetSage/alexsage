@@ -10,7 +10,10 @@ author = "Alex Sage"
 
 # Theme lives directly in templates/, sass/, static/.
 compile_sass = true
-build_search_index = false
+# Search index for /search/ (fuse_json: plain JSON, about 650 bytes per post
+# with truncated body text). Loaded only on the search page. See
+# templates/search.html.
+build_search_index = true
 
 # Original images in content/ are NOT published, including WebP uploads from
 # /admin. Posts show them through the site.img component, which publishes a
@@ -23,6 +26,14 @@ feed_filenames = ["atom.xml"]
 taxonomies = [
     { name = "tags", feed = true },
 ]
+
+[search]
+index_format = "fuse_json"
+include_title = true
+include_description = true
+include_content = true
+# Caps each page's body text so the index stays small as posts pile up.
+truncate_content_length = 3000
 
 [markdown]
 smart_punctuation = true

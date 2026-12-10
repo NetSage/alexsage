@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{#
+Site search. With JavaScript, the form searches the site's own index
+(search_index.en.json, built by Zola as fuse_json) with Fuse.js, vendored in
+static/js/ (Apache-2.0, see static/js/fuse.LICENSE.txt). Both files load only
+on this page, on first use. Without JavaScript, the same form goes to
+DuckDuckGo limited to this site (the hidden "sites" field).
+fuse.basic.min.js is Fuse's ES-module build (dist/fuse.basic.min.mjs) saved
+as .js, because the server may not send .mjs as JavaScript. To update it, take
+that file from the newer npm tarball and check its integrity hash.
+#}
+
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock %}
+
+{% block meta %}{{<site.page_meta p={section} kind="website" />}}{% endblock %}
+
+{% block body_class %}section search{% endblock %}
+
+{% block content %}
+<header class="section-header">
+  <h1>{{ section.title }}</h1>
+</header>
+
+<form class="search-form" role="search" action="https://duckduckgo.com/" method="get"
+      data-index="{{ get_url(path="search_index.en.json", trailing_slash=false) }}"
+      data-fuse="{{ get_url(path="js/fuse.basic.min.js", trailing_slash=false) }}">
+  <label for="search-q">Search posts and notes</label>
+  <div class="search-row">
+    <input id="search-q" type="search" name="q" autocomplete="off" spellcheck="false">
+    <input type="hidden" name="sites" value="{{ config.base_url | replace(from="https://", to="") | replace(from="http://", to="") }}">
+    <button type="submit">Search</button>
+  </div>
+  <p class="search-note">Without JavaScript, this searches the site through DuckDuckGo.</p>
+</form>
+
+<p class="search-status" role="status" aria-live="polite"></p>
+<ul class="entry-list search-results" hidden></ul>
+
+<script type="module">
+const form = document.querySelector(".search-form");
+const input = form.querySelector("#search-q");
+const status = document.querySelector(".search-status");
+const list = document.querySelector(".search-results");
+
+// JS is running: search here instead of at DuckDuckGo.
+form.action = location.pathname;
+form.querySelector('[name="sites"]').disabled = true;
+form.querySelector(".search-note").hidden = true;
+
+let fuse;
+async function load() {
+  if (!fuse) {
+    fuse = Promise.all([
+      import(form.dataset.fuse),
+      fetch(form.dataset.index).then((r) => r.json()),
+    ]).then(([mod, docs]) => new mod.default(docs, {
+      keys: [{ name: "title", weight: 3 }, { name: "description", weight: 2 }, "body"],
+      ignoreLocation: true,
+      threshold: 0.3,
+      minMatchCharLength: 2,
+    })).catch((e) => { fuse = undefined; throw e; });
+  }
+  return fuse;
+}
+
+function snippet(doc) {
+  const text = doc.description || doc.body || "";
+  return text.length > 180 ? text.slice(0, 180).replace(/\s+\S*$/, "") + "…" : text;
+}
+
+async function run(q) {
+  q = q.trim();
+  list.replaceChildren();
+  if (!q) { list.hidden = true; status.textContent = ""; return; }
+  let hits;
+  try {
+    hits = (await load()).search(q, { limit: 20 });
+  } catch (e) {
+    status.textContent = "Search couldn't load. Try again later.";
+    return;
+  }
+  if (q !== input.value.trim()) return; // a newer query is on its way
+  for (const { item } of hits) {
+    const li = document.createElement("li");
+    li.className = "entry";
+    const a = document.createElement("a");
+    a.className = "entry-title";
+    a.href = item.url;
+    a.textContent = item.title || item.url;
+    li.append(a);
+    const s = snippet(item);
+    if (s) {
+      const p = document.createElement("p");
+      p.className = "entry-desc";
+      p.textContent = s;
+      li.append(p);
+    }
+    list.append(li);
+  }
+  list.hidden = hits.length === 0;
+  status.textContent = hits.length === 0 ? "No matches."
+    : hits.length === 1 ? "1 match." : hits.length + " matches.";
+}
+
+function setUrl(q) {
+  const u = new URL(location.href);
+  if (q.trim()) u.searchParams.set("q", q); else u.searchParams.delete("q");
+  history.replaceState(null, "", u);
+}
+
+let timer;
+input.addEventListener("input", () => {
+  clearTimeout(timer);
+  timer = setTimeout(() => { setUrl(input.value); run(input.value); }, 150);
+});
+input.addEventListener("focus", load, { once: true });
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  setUrl(input.value);
+  run(input.value);
+});
+
+const start = new URLSearchParams(location.search).get("q");
+if (start) { input.value = start; run(start); }
+</script>
+{% endblock %}
