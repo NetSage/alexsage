@@ -7,6 +7,8 @@ and deployed by GitHub Actions on every push to `main`.
 
 - **Code: MIT** ([LICENSE](LICENSE)). Covers `templates/`, `sass/`, `static/`,
   `config.toml`, `.github/`, `deploy.sh`.
+- `extra/alexsage-light.json` is derived from VS Code's Light+ colour theme,
+  © Microsoft Corporation, MIT. `extra/make-light-theme.py` (MIT) rebuilds it.
 - **Content: CC BY 4.0** ([LICENSE-CONTENT](LICENSE-CONTENT)). Covers `content/`
   (posts and the images stored with them).
 

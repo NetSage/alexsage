@@ -162,6 +162,32 @@ th {
   font-weight: normal;
 }
 
+// Task lists (- [ ] / - [x]): drop the bullet, draw the box in gold.
+li:has(> input[type="checkbox"]:first-child) { list-style: none; }
+li > input[type="checkbox"] {
+  appearance: none;
+  position: relative;
+  width: 0.85em;
+  height: 0.85em;
+  margin: 0 0.5em 0 -1.35em;
+  vertical-align: -0.05em;
+  border: 1.5px solid var(--gold);
+  border-radius: 2px;
+  background: transparent;
+  &:checked { background: var(--gold); }
+  &:checked::after {
+    content: "";
+    position: absolute;
+    left: 0.24em;
+    top: 0.06em;
+    width: 0.22em;
+    height: 0.45em;
+    border: solid var(--bg);
+    border-width: 0 0.12em 0.12em 0;
+    transform: rotate(45deg);
+  }
+}
+
 figure { margin-left: 0; margin-right: 0; }
 figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin-top: 0.4em; }
 
@@ -228,7 +254,9 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   padding-top: 1.5rem;
   padding-bottom: 0.75rem;
   margin-bottom: 2.5rem;
-  border-bottom: 1px solid var(--border);
+  // Rule drawn inside the side padding, so it lines up with the text and the
+  // other dividers instead of overhanging them.
+  background: linear-gradient(var(--border), var(--border)) center bottom / calc(100% - 3rem) 1px no-repeat;
 }
 
 .post .site-header,
@@ -308,7 +336,7 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   margin-top: 4rem;
   padding-top: 1rem;
   padding-bottom: 2rem;
-  border-top: 1px solid var(--border);
+  background: linear-gradient(var(--border), var(--border)) center top / calc(100% - 3rem) 1px no-repeat;
   p { margin: 0; }
   .logo { width: 1.5rem; height: 1.5rem; }
 }
@@ -473,18 +501,28 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   min-width: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem 1rem;
+  gap: 0.2rem 0.6rem;
   line-height: 1.6;
   margin: 0;
   padding: 0;
   list-style: none;
   li { margin: 0; }
   li[hidden] { display: none; }
+  // Thin dot between visible items (the JS-only ones may be hidden).
+  li:not([hidden]) ~ li:not([hidden])::before {
+    content: "·";
+    margin-right: 0.6rem;
+    color: var(--muted);
+  }
   a, button {
     @extend %caps;
-    color: var(--link);
+    color: var(--muted);
     text-decoration: none;
-    &:hover, &:focus-visible { text-decoration: underline; text-underline-offset: 0.3em; }
+    &:hover, &:focus-visible {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
   }
   button {
     background: none;
@@ -585,6 +623,10 @@ pre > code[data-name]::before {
   opacity: 0.8;
 }
 
+// ---------- 404 ----------
+
+.not-found .recent { margin-top: 2.5rem; }
+
 // ---------- Footnotes ----------
 // bottom_footnotes = true in config.toml collects them in section.footnotes.
 
@@ -643,4 +685,7 @@ pre > code[data-name]::before {
   :root, :root[data-theme] { @include light; --bg: #fff; --bg-alt: #fff; }
   .site-nav, .skip-link, .theme-toggle, .marginalia .toc, .pager, .heading-anchor, .share, .comments { display: none; }
   a { color: inherit; }
+  // Background images don't print; use real borders for the header/footer rules.
+  .site-header { background: none; border-bottom: 1px solid var(--border); }
+  .site-footer { background: none; border-top: 1px solid var(--border); }
 }
