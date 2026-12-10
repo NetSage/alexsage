@@ -71,7 +71,7 @@ base_url = "https://alexsage.com"
 compile_sass = true
 
 [markdown.highlighting]
-light_theme = "light-plus"
+light_theme = "alexsage-light"
 dark_theme = "catppuccin-mocha"
 ```
 

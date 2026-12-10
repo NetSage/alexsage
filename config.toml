@@ -31,7 +31,10 @@ bottom_footnotes = true
 [markdown.highlighting]
 # Inline light-dark() colours follow the site's color-scheme, so the theme
 # toggle switches code colours too. Picked for contrast (WCAG AA).
-light_theme = "light-plus"
+# alexsage-light is VS Code's Light+ (MIT) on a vellum background, with the few
+# token colours that fell under 4.5:1 darkened. See extra/make-light-theme.py.
+extra_themes = ["extra/alexsage-light.json"]
+light_theme = "alexsage-light"
 dark_theme = "catppuccin-mocha"
 
 [extra]

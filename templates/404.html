@@ -10,4 +10,14 @@
 <p>Nothing lives at this address. Try the <a href="{{ get_url(path="@/_index.md") }}">home page</a>,
    the <a href="{{ get_url(path="@/blog/_index.md") }}">blog</a>, or the
    <a href="{{ get_url(path="@/notes/_index.md") }}">notes</a>.</p>
+
+{% set blog = get_section(path="blog/_index.md") %}
+{% if blog.pages %}
+<section class="recent" aria-labelledby="recent-posts">
+  <h2 id="recent-posts">Recent posts</h2>
+  <ul class="entry-list">
+    {% for p in blog.pages[:3] %}{{<site.entry p={p} />}}{% endfor %}
+  </ul>
+</section>
+{% endif %}
 {% endblock %}
