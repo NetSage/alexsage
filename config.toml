@@ -5,6 +5,8 @@ base_url = "https://alexsage.com"
 title = "Alex Sage"
 description = "Notes and writing by Alex Sage."
 default_language = "en"
+# Default author for pages; the Atom feed shows it on every entry.
+author = "Alex Sage"
 
 # Theme lives directly in templates/, sass/, static/.
 compile_sass = true
@@ -44,3 +46,9 @@ dark_theme = "catppuccin-mocha"
 #   [extra]
 #   comments = false
 fastcomments_tenant_id = "pwsLA_r4lUj"
+
+# Link-preview image for pages that don't set their own [extra] image: the
+# home-page avatar, published as a 480x480 JPEG (small "summary" card).
+# Leave empty for no default image.
+og_default_image = "avatar.webp"
+og_default_image_alt = "Illustrated portrait of Alex."

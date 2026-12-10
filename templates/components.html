@@ -227,8 +227,9 @@ to plain elements.
 {#
 Link-preview tags (Open Graph + a card hint) for a post or note, so a shared
 link shows the title, description and an optional image in chat apps, email
-clients, Bluesky, Mastodon, Reddit and so on. base.html has site-wide defaults
-for list pages.
+clients, Bluesky, Mastodon, Reddit and so on. Also used for the Blog and Notes
+lists (p = section, kind = "website"); base.html has defaults for other pages.
+Without its own image a page falls back to site.default_image.
 
 Optional per-page image, in the page's own folder:
   [extra]
@@ -264,9 +265,29 @@ JPEG rather than WebP because some link-preview fetchers still reject WebP.
 {%- endif %}
 <meta name="twitter:card" content="summary_large_image">
 {%- else %}
-<meta name="twitter:card" content="summary">
+{{<site.default_image />}}
 {%- endif %}
 {%- endcomponent site.page_meta %}
+
+{#
+Fallback link-preview image for pages without their own: config.extra
+og_default_image (a path under content/), as a square JPEG for a "summary"
+card. Used by site.page_meta and by base.html's list-page defaults.
+#}
+{% component site.default_image(@config) -%}
+{%- set src = config.extra | get(key="og_default_image", default="") %}
+{%- if src %}
+{%- set img = resize_image(path=src, width=480, height=480, op="fill", format="jpg", quality=75) %}
+<meta property="og:image" content="{{ img.url }}">
+<meta property="og:image:width" content="480">
+<meta property="og:image:height" content="480">
+{%- set alt = config.extra | get(key="og_default_image_alt", default="") %}
+{%- if alt %}
+<meta property="og:image:alt" content="{{ alt }}">
+{%- endif %}
+{%- endif %}
+<meta name="twitter:card" content="summary">
+{%- endcomponent site.default_image %}
 
 {#
 Share links at the end of a post or note. No third-party scripts, icons or

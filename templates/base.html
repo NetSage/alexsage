@@ -13,7 +13,7 @@
   <meta property="og:title" content="{{ config.title }}">
   <meta property="og:description" content="{{ config.description }}">
   {% if current_url | default(value="") %}<meta property="og:url" content="{{ current_url }}">{% endif %}
-  <meta name="twitter:card" content="summary">{% endblock %}
+  {{<site.default_image />}}{% endblock %}
   {% if current_url | default(value="") %}<link rel="canonical" href="{{ current_url }}">{% endif %}
   <link rel="icon" href="{{ get_url(path="favicon.ico", trailing_slash=false) }}" sizes="32x32">
   <link rel="icon" href="{{ get_url(path="favicon.svg", trailing_slash=false) }}" type="image/svg+xml">

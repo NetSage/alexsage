@@ -2,7 +2,7 @@
 
 {% block title %}{{ section.title }} · {{ config.title }}{% endblock %}
 
-{% block meta %}<meta name="description" content="{{ section.description or config.description }}">{% endblock %}
+{% block meta %}{{<site.page_meta p={section} kind="website" />}}{% endblock %}
 
 {% block body_class %}section notes{% endblock %}
 
