@@ -3,11 +3,11 @@
 {% block body_class %}home{% endblock %}
 
 {% block content %}
-<section class="intro">
-  <h1>{{ config.title }}</h1>
-  {{ section.content | safe }}
-</section>
+{#- The header already shows the name, so the page heading is for screen readers only. #}
+<h1 class="visually-hidden">{{ config.title }}</h1>
 
+<div class="home-grid">
+<div class="home-lists">
 {% set blog = get_section(path="blog/_index.md") %}
 {% set notes = get_section(path="notes/_index.md") %}
 
@@ -26,4 +26,22 @@
   </ul>
   <p class="more"><a href="{{ notes.permalink }}">All notes</a></p>
 </section>
+</div>
+
+{#- About text is the body of content/_index.md. Wide screens: right-hand
+    column, like the marginalia on posts. Narrow screens: after the lists. #}
+{%- if section.content %}
+<aside class="about" aria-labelledby="about-heading">
+  <h2 id="about-heading">{{ section.extra | get(key="about_heading", default="About") }}</h2>
+  {%- set avatar = section.extra | get(key="avatar", default="") %}
+  {%- if avatar %}
+  {#- Source lives in content/ (CC BY with the rest of content). Only the
+      processed copy is published. #}
+  {%- set av = resize_image(path=avatar, width=480, height=480, op="fit", format="webp", quality=75) %}
+  <img class="about-avatar" src="{{ av.url }}" alt="{{ section.extra | get(key="avatar_alt", default="") }}" width="240" height="240" decoding="async">
+  {%- endif %}
+  {{ section.content | safe }}
+</aside>
+{%- endif %}
+</div>
 {% endblock %}
