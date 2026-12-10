@@ -17,6 +17,8 @@
   // Theme toggle. Everything works without it. The only other JS is the
   // click-to-load comments script in the site.comments component.
   // Applies a saved choice before first paint, then adds the button to the nav.
+  // The button cycles auto -> the opposite of the OS -> the OS's own mode -> auto.
+  // "auto" stores nothing, so the site follows the OS again.
   (function () {
     var root = document.documentElement;
     try {
@@ -27,19 +29,26 @@
       var nav = document.querySelector(".site-nav");
       if (!nav) return;
       var mq = window.matchMedia("(prefers-color-scheme: dark)");
-      var current = function () { return root.dataset.theme || (mq.matches ? "dark" : "light"); };
+      var os = function () { return mq.matches ? "dark" : "light"; };
+      var other = function (m) { return m === "dark" ? "light" : "dark"; };
+      var mode = function () { return root.dataset.theme || "auto"; };
+      var next = function () {
+        var m = mode();
+        return m === "auto" ? other(os()) : (m === os() ? "auto" : os());
+      };
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "theme-toggle";
       var label = function () {
-        var next = current() === "dark" ? "light" : "dark";
-        btn.textContent = next;
-        btn.setAttribute("aria-label", "Switch to " + next + " theme");
+        btn.textContent = mode();
+        btn.setAttribute("aria-label", "Theme: " + mode() + ". Switch to " + next());
       };
       btn.addEventListener("click", function () {
-        var next = current() === "dark" ? "light" : "dark";
-        root.dataset.theme = next;
-        try { localStorage.setItem("theme", next); } catch (e) {}
+        var n = next();
+        try {
+          if (n === "auto") { delete root.dataset.theme; localStorage.removeItem("theme"); }
+          else { root.dataset.theme = n; localStorage.setItem("theme", n); }
+        } catch (e) {}
         label();
       });
       if (mq.addEventListener) mq.addEventListener("change", label);

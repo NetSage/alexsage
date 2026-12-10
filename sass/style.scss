@@ -29,7 +29,7 @@ $wide: 64rem;         // breakpoint for the side column
   --bg-alt: #1a2131;
   --text: #e3dccb;
   --muted: #9aa5ba;
-  --border: #3a4762;
+  --border: #524a36;  // dim gold-gray
   --link: #6cc3d0;    // cyan
   --gold: #d9b45a;
   --label: #6cc3d0;
@@ -53,6 +53,7 @@ html {
 }
 
 body {
+  accent-color: var(--gold);
   margin: 0;
   background: var(--bg);
   color: var(--text);
@@ -62,6 +63,11 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--gold) 30%, transparent);
+  color: inherit;
 }
 
 a {
@@ -85,6 +91,7 @@ h1, h2, h3, h4 {
   letter-spacing: 0.03em;
   line-height: 1.2;
   margin: 2em 0 0.5em;
+  text-wrap: balance;
 }
 h1 { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); margin-top: 0; }
 h2 { font-size: 1.6rem; }
@@ -92,6 +99,7 @@ h3 { font-size: 1.3rem; }
 h4 { font-size: 1.1rem; }
 
 p, ul, ol, blockquote, pre, table, figure { margin: 0 0 1.1em; }
+p, li, blockquote, figcaption { text-wrap: pretty; }
 
 hr {
   border: 0;
@@ -113,6 +121,16 @@ code, kbd, samp, pre { font-family: $mono; font-size: 0.85em; }
   padding: 0.1em 0.35em;
   border-radius: 3px;
 }
+kbd {
+  font-size: 0.8em;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  padding: 0.05em 0.4em;
+  white-space: nowrap;
+}
+
 pre {
   background: var(--bg-alt);
   border: 1px solid var(--border);
@@ -273,6 +291,7 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   border: 1px solid var(--border);
   color: var(--text);
   padding: 0.1rem 0.5rem;
+  min-width: 4.5em;
   cursor: pointer;
   &:hover { border-color: var(--link); color: var(--link); }
 }
@@ -316,7 +335,15 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   justify-content: space-between;
   gap: 0.25rem 1rem;
 }
-.entry-title { font-size: 1.15rem; }
+.entry-title {
+  font-size: 1.15rem;
+  color: var(--text);
+  text-decoration: none;
+  &:hover, &:focus-visible {
+    color: var(--link);
+    text-decoration: underline;
+  }
+}
 .entry-meta {
   @extend %meta;
   display: inline-flex;
@@ -501,6 +528,37 @@ pre > code[data-name]::before {
   font-size: 0.85em;
   opacity: 0.8;
 }
+
+// ---------- Footnotes ----------
+// bottom_footnotes = true in config.toml collects them in section.footnotes.
+
+.footnote-reference {
+  font-family: $mono;
+  font-size: 0.7em;
+  line-height: 0;
+  a { color: var(--gold); text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; }
+}
+
+.footnotes {
+  margin-top: 3rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.92rem;
+  &::before {
+    content: "Notes";
+    display: block;
+    margin-bottom: 0.5rem;
+    @extend %caps;
+    color: var(--muted);
+  }
+  ol { padding-left: 1.5em; margin: 0; }
+  li::marker { font-family: $mono; font-size: 0.85em; color: var(--gold); }
+  li p { margin: 0 0 0.5em; }
+  a[href*="#fr-"] { text-decoration: none; color: var(--gold); }
+}
+// Keep a jumped-to footnote or marker clear of the viewport edge.
+.footnotes li, .footnote-reference { scroll-margin-top: 2rem; }
 
 // ---------- Figures ----------
 
