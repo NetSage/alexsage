@@ -3,7 +3,7 @@ title = "Testing Easy Writing"
 date = 2026-12-08
 updated = 2026-12-08
 description = "Testing a workflow to make things easier!"
-draft = false
+draft = true
 
 [taxonomies]
 tags = [ "Zola", "GitHub", "Sveltia CMS" ]
