@@ -21,7 +21,9 @@ build_search_index = true
 ignored_content = ["*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}"]
 
 generate_feeds = true
-feed_filenames = ["atom.xml"]
+# Atom and RSS 2.0 for the site and each tag (tags/<tag>/atom.xml, rss.xml).
+# rss.xml is our own template (templates/rss.xml).
+feed_filenames = ["atom.xml", "rss.xml"]
 
 taxonomies = [
     { name = "tags", feed = true },

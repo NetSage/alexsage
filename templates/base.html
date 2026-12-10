@@ -19,7 +19,9 @@
   <link rel="icon" href="{{ get_url(path="favicon.svg", trailing_slash=false) }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ get_url(path="apple-touch-icon.png", trailing_slash=false) }}">
   <link rel="stylesheet" href="{{ get_url(path="style.css", cachebust=true) }}">
-  <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path="atom.xml", trailing_slash=false) }}">
+  {#- Tag pages add their own tag's feeds to this block. #}
+  {% block feeds %}<link rel="alternate" type="application/atom+xml" title="{{ config.title }} (Atom)" href="{{ get_url(path="atom.xml", trailing_slash=false) }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ config.title }} (RSS)" href="{{ get_url(path="rss.xml", trailing_slash=false) }}">{% endblock %}
   <script>
   // Theme toggle. Everything works without it. The only other JS is the
   // click-to-load comments script (site.comments), the Share / Copy link
@@ -89,7 +91,8 @@
     {{<site.logo uid={"f"} />}}
     <p>Content licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>.
        Powered by <a href="https://www.getzola.org/">Zola</a>.
-       <a href="{{ get_url(path="atom.xml", trailing_slash=false) }}">Atom feed</a>.</p>
+       Feeds: <a href="{{ get_url(path="atom.xml", trailing_slash=false) }}">Atom</a>,
+       <a href="{{ get_url(path="rss.xml", trailing_slash=false) }}">RSS</a>.</p>
   </footer>
 </body>
 </html>
