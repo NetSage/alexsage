@@ -128,4 +128,4 @@ Text below the rule.
 
 The footnote marker in the second paragraph links down here.
 
-[^1]: This is the footnote. Footnotes have no special styling yet; tell me if you want them smaller.
+[^1]: This is the footnote. Wherever its definition sits in the Markdown, it renders in the Notes list at the end of the page, with a ↩ link back to its marker.

@@ -25,6 +25,8 @@ taxonomies = [
 [markdown]
 smart_punctuation = true
 external_links_no_follow = false
+# Collect footnotes at the end of the page, with links back to each marker.
+bottom_footnotes = true
 
 [markdown.highlighting]
 # Inline light-dark() colours follow the site's color-scheme, so the theme
