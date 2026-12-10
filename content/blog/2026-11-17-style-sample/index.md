@@ -2,10 +2,10 @@
 title = "Style sample: a short post"
 date = 2026-11-17
 description = "A short test post that links to the style sample note."
-draft = false
+draft = true
 
 [taxonomies]
-tags = ["meta", "sample"]
+tags = [ "meta", "sample" ]
 +++
 
 This is a short blog post, so you can compare the post layout with the note layout. It shows the date and reading time where the note shows its status and its planted and tended dates. It also shows "Older" and "Newer" links at the bottom.
