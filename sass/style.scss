@@ -412,6 +412,34 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   margin-top: 0.75rem;
 }
 
+.search-form {
+  max-width: $measure;
+  margin-bottom: 1.5rem;
+  label { display: block; margin-bottom: 0.4rem; }
+}
+.search-row { display: flex; gap: 0.5rem; }
+.search-row input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.6rem;
+  &:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; border-color: var(--link); }
+}
+.search-row button {
+  @extend %caps;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+  &:hover, &:focus-visible { border-color: var(--link); color: var(--link); }
+}
+.search-note, .search-status { @extend %meta; }
+.search-note { margin: 0.5rem 0 0; }
+
 .term-list {
   list-style: none;
   padding: 0;

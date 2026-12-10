@@ -9,6 +9,8 @@ and deployed by GitHub Actions on every push to `main`.
   `config.toml`, `.github/`, `deploy.sh`.
 - `extra/alexsage-light.json` is derived from VS Code's Light+ colour theme,
   © Microsoft Corporation, MIT. `extra/make-light-theme.py` (MIT) rebuilds it.
+- `static/js/fuse.basic.min.js` is [Fuse.js](https://fusejs.io/) 7.5.0,
+  © Kiro Risk, Apache-2.0 ([static/js/fuse.LICENSE.txt](static/js/fuse.LICENSE.txt)).
 - **Content: CC BY 4.0** ([LICENSE-CONTENT](LICENSE-CONTENT)). Covers `content/`
   (posts and the images stored with them).
 

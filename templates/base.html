@@ -13,7 +13,7 @@
   <meta property="og:title" content="{{ config.title }}">
   <meta property="og:description" content="{{ config.description }}">
   {% if current_url | default(value="") %}<meta property="og:url" content="{{ current_url }}">{% endif %}
-  <meta name="twitter:card" content="summary">{% endblock %}
+  {{<site.default_image />}}{% endblock %}
   {% if current_url | default(value="") %}<link rel="canonical" href="{{ current_url }}">{% endif %}
   <link rel="icon" href="{{ get_url(path="favicon.ico", trailing_slash=false) }}" sizes="32x32">
   <link rel="icon" href="{{ get_url(path="favicon.svg", trailing_slash=false) }}" type="image/svg+xml">
@@ -22,8 +22,8 @@
   <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path="atom.xml", trailing_slash=false) }}">
   <script>
   // Theme toggle. Everything works without it. The only other JS is the
-  // click-to-load comments script (site.comments) and the Share / Copy link
-  // buttons (site.share).
+  // click-to-load comments script (site.comments), the Share / Copy link
+  // buttons (site.share) and the search page (search.html).
   // Applies a saved choice before first paint, then adds the button to the nav.
   // The button cycles auto -> the opposite of the OS -> the OS's own mode -> auto.
   // "auto" stores nothing, so the site follows the OS again.
@@ -76,6 +76,7 @@
         <li><a href="{{ get_url(path="@/blog/_index.md") }}"{% if here is starting_with(pat="/blog/") %} aria-current="page"{% endif %}>Blog</a></li>
         <li><a href="{{ get_url(path="@/notes/_index.md") }}"{% if here is starting_with(pat="/notes/") %} aria-current="page"{% endif %}>Notes</a></li>
         <li><a href="{{ get_url(path="tags", trailing_slash=true) }}"{% if here is starting_with(pat="/tags/") %} aria-current="page"{% endif %}>Tags</a></li>
+        <li><a href="{{ get_url(path="@/search/_index.md") }}"{% if here is starting_with(pat="/search/") %} aria-current="page"{% endif %}>Search</a></li>
       </ul>
     </nav>
   </header>
