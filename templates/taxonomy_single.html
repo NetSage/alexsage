@@ -4,6 +4,10 @@
 
 {% block body_class %}tags{% endblock %}
 
+{% block feeds %}{{ super() }}
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }}: {{ term.name }} (Atom)" href="{{ term.permalink }}atom.xml">
+  <link rel="alternate" type="application/rss+xml" title="{{ config.title }}: {{ term.name }} (RSS)" href="{{ term.permalink }}rss.xml">{% endblock %}
+
 {% block content %}
 <header class="section-header">
   <h1>Tagged “{{ term.name }}”</h1>
@@ -13,5 +17,5 @@
   {% for p in term.pages %}{{<site.entry p={p} note={p.path is starting_with(pat="/notes/")} />}}{% endfor %}
 </ul>
 
-<p class="more"><a href="{{ get_url(path="tags", trailing_slash=true) }}">All tags</a></p>
+<p class="more"><a href="{{ get_url(path="tags", trailing_slash=true) }}">All tags</a> · Follow this tag: <a href="{{ term.permalink }}atom.xml">Atom</a>, <a href="{{ term.permalink }}rss.xml">RSS</a></p>
 {% endblock %}
