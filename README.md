@@ -39,6 +39,24 @@ comments off for one page with `comments = false` under `[extra]` in its front
 matter. Comments are tied to the page's path, so renaming a post's slug
 detaches its comments. Moderate in the FastComments dashboard.
 
+## Sharing and link previews
+
+Posts and notes end with a line of share links: Email, Copy link, Bluesky,
+Mastodon (through [Share₂Fedi](https://s2f.kytta.dev/), which asks for the
+reader's instance), Reddit, Hacker News, and More… (the device's share sheet).
+They're plain links with no third-party scripts; Copy link and More… need JS
+and hide without it. Turn sharing off for one page with `share = false` under
+`[extra]` in its front matter.
+
+Every page has Open Graph tags, so shared links show a title and description.
+To add a preview image to a post or note, put the image in its folder and set:
+
+    [extra]
+    image = "cover.jpg"
+    image_alt = "What the image shows"
+
+It's published as a 1200×630 JPEG crop (one small file per post that sets it).
+
 ## Manual deploy (if Actions is unavailable)
 
     NFSN_USER=... bash deploy.sh

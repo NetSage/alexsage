@@ -448,6 +448,58 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   a[rel="next"] { margin-left: auto; text-align: right; }
 }
 
+// ---------- Share ----------
+// One quiet line: a small label, then plain caps links. Buttons look like links.
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1rem;
+  row-gap: 0.25rem;
+  margin-top: 2.5rem;
+}
+.share-label {
+  @extend %meta;
+  margin: 0;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  letter-spacing: 0;
+  &::after { content: ":"; }
+}
+.share-list {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li { margin: 0; }
+  li[hidden] { display: none; }
+  a, button {
+    @extend %caps;
+    color: var(--link);
+    text-decoration: none;
+    &:hover, &:focus-visible { text-decoration: underline; text-underline-offset: 0.3em; }
+  }
+  button {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+}
+.share-status {
+  @extend %meta;
+  flex-basis: 100%;
+  margin: 0;
+  &:empty { display: none; }
+}
+
 // ---------- Comments ----------
 
 .comments {
@@ -479,6 +531,7 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
     grid-template-areas:
       "header header"
       "prose  aside"
+      "share  ."
       "comments ."
       "pager  pager";
     column-gap: 3rem;
@@ -486,6 +539,7 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   }
   .article-header { grid-area: header; }
   .prose { grid-area: prose; }
+  .share { grid-area: share; }
   .comments { grid-area: comments; }
   .pager { grid-area: pager; }
   .marginalia {
@@ -587,6 +641,6 @@ pre > code[data-name]::before {
 
 @media print {
   :root, :root[data-theme] { @include light; --bg: #fff; --bg-alt: #fff; }
-  .site-nav, .skip-link, .theme-toggle, .marginalia .toc, .pager, .heading-anchor, .comments { display: none; }
+  .site-nav, .skip-link, .theme-toggle, .marginalia .toc, .pager, .heading-anchor, .share, .comments { display: none; }
   a { color: inherit; }
 }
