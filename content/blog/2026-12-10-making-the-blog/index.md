@@ -1,5 +1,5 @@
 +++
-title = "Making the Blog"
+title = "Making the Blog Static"
 date = 2026-12-10
 description = "Going through what powers AlexSage.com and why."
 draft = true
@@ -51,7 +51,7 @@ So now why bring in another web giant into the mix?  Mainly because I found I wa
 
 I almost went with a flat file CMS but it loses the advantages of static site and while light weight most aren't well maintained.  Combined with security vulnerabilities popping up left and right at the time I kept digging.  Eventually coming across [Sveltia CMS](https://sveltiacms.app/) which is a web based admin panel basically for static site generators.
 
-Bonus was it easily works with Github as well (well git in general).  I just needed a way for my site to handle authentication.  Which is why I used cloudflare to create a worker basically to just pass on github authentication to my site.
+Bonus was it easily works with Github as well (well git in general).  I just needed a way for my site to handle authentication.  Which is why I used cloudflare to create a worker basically to just pass on GitHub authentication to my site.
 
 With that the site was pretty much in place from a technical point.
 
@@ -59,4 +59,22 @@ With that the site was pretty much in place from a technical point.
 
 Then I had to go and make it more complicated though.  I decided I wanted comments because well otherwise it feels like I'm talking to a wall I guess (which I might be).  I know comment services have been around for a long time.  What I didn't expect is that most are pretty expensive.  Like unless they're offering moderation services with them I don't know why people are paying for these companies.
 
-[FastComments](https://fastcomments.com?via=alexsage) was the best option I could find.  They're about $1 a month which is more than my hosting but still reasonable I feel.
+I tried looking for some locally hosted options that are just comments.  They were all going to use a database or no longer maintained though.  At which point I might as well make the site dynamic.
+
+[FastComments](https://fastcomments.com?via=alexsage) was the best option I could find.  They're about $1 a month which is more than my hosting but still reasonable I feel.  They do offer features like badges and stuff that I'll probably never use.  AI features which might be useful if this site becomes popular for some reason.  Basically while there are other options I don't feel any worth naming but I am still open to suggestions on this front.
+
+## The Rest
+
+[Fuse.js](www.fusejs.io) for the search.  It's pretty lightweight with a fallback to duckduckgo for those who have JavaScript disabled.  Zola does have a built option that different but the fuzzy search of Fuse.js is more user friendly.
+
+Cluade.ai mainly because I like claude compared to other AIs.  But find and use what you feel is best.  Or go AI free it's far from required but I would be lying if I said it didn't make a lot of this easier and faster.
+
+[Forgejo](https://forgejo.org/) is set up on my NAS for a backup of the github repo.  But I try to limit how I access that from the outside for security reasons which is why I didn't use that as my primary repo. 3, 2, 1 backup strategy people!  Not that I'm doing that but I think 2 off site is pretty good and git automatically keeps old versions.
+
+[Share2Fedi](https://s2f.kytta.dev/) helping out with the share feature.  Mainly for fediverse options like Mastadon.
+
+## Conclusion
+
+This was honestly a lot more work than I imagined to get set up how I would like it to be.  Compared to my experience of dynamic sites with a CMS.  Where small things like this would either be built in or an easy plugin to grab.  But I feel it is worth it because the site is snappy!  I rely on basically no one for real.  And since it's static there is nothing to worry about security wise.
+
+I would like to shout out [The Wilder Net](https://thewildernet.com/) which is a cool little project I came across recently in looking for a reddit alternative (again).  Hopefully more site like this come about allowing blogs like this to get some natural traction.
