@@ -104,7 +104,8 @@ readers who open comments count as billed page loads. Without JS the page reads
 fine and only the comments are missing. Rendered by page.html and note.html
 when config.extra.fastcomments_tenant_id is set and the page doesn't set
 [extra] comments = false. url_id ties the thread to the page; changing a page's
-path detaches its comments.
+path detaches its comments. The ids start with "site-" because Zola gives a
+post's own "## Comments" heading id="comments", which would clash.
 
 The widget runs in an iframe, so style.css can't reach it. The script copies the
 theme's current colours (the --bg, --text... custom properties) and fonts into
@@ -113,16 +114,16 @@ changes. FastComments' internal class names aren't documented, so the CSS sticks
 to plain elements.
 #}
 {% component site.comments(tenant: string, url: string, url_id: string) -%}
-<section class="comments" id="comments" aria-labelledby="comments-heading"
+<section class="comments" id="site-comments" aria-labelledby="site-comments-heading"
   data-tenant="{{ tenant }}" data-url="{{ url }}" data-url-id="{{ url_id }}">
-  <h2 id="comments-heading">Comments</h2>
+  <h2 id="site-comments-heading">Comments</h2>
   <button type="button" class="comments-load" hidden>Show comments</button>
   <div id="fastcomments-widget" tabindex="-1"></div>
   <noscript><p class="comments-note">Comments need JavaScript.</p></noscript>
 </section>
 <script>
 (function () {
-  var box = document.getElementById("comments");
+  var box = document.getElementById("site-comments");
   var btn = box && box.querySelector(".comments-load");
   var el = document.getElementById("fastcomments-widget");
   if (!btn || !el) return;
