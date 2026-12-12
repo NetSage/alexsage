@@ -1,6 +1,7 @@
 +++
-title = "Making the Blog Static"
-date = 2026-12-10
+title = "Making a Blog Static"
+date = 2026-12-12
+updated = 2026-12-12
 description = "Going through what powers AlexSage.com and why."
 draft = true
 
