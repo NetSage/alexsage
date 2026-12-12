@@ -8,6 +8,8 @@ draft = false
 tags = [ "meta", "zola", "github", "cloudflare", "ai", "fastcomments", "nfsn", "sveltia cms", "share2fedi", "fuse.js", "spaceship" ]
 +++
 
+Welcome!  This is my first post and it's mainly just going through what powers the site.  It was more work than I imagine but I feel it came out pretty well.  I also like knowing why people choose to do the things they do.  So it's only fair I share my thought process as well.
+
 ## The Domain
 
 Call me old school but I like custom domains.  I understand they're a cost and a lot of the good ones are taken.  I would say that last argument is not as true as it used to be though.  We have a lot of TLDs (Top Level Domains e.g. .com) nowadays.
