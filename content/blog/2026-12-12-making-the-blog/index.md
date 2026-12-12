@@ -2,7 +2,7 @@
 title = "Making a Blog Static"
 date = 2026-12-12
 description = "Going through what powers AlexSage.com and why."
-draft = true
+draft = false
 
 [taxonomies]
 tags = [ "meta", "zola", "github", "cloudflare", "ai", "fastcomments", "nfsn", "sveltia cms", "share2fedi", "fuse.js", "spaceship" ]
