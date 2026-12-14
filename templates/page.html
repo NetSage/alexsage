@@ -19,13 +19,16 @@
 
   <aside class="marginalia">
     {{<site.toc toc={page.toc} />}}
-    {{<site.tags tags={page.taxonomies | get(key="tags", default=[])} />}}
+    {{<site.tags tags={page.taxonomies | get(key="tags", default=[])} cls="tags-wide" />}}
     {{<site.backlinks links={page.backlinks} />}}
   </aside>
 
   <div class="prose">
     {{ page.content | safe }}
   </div>
+
+  {#- Narrow screens show the tags here instead of above the article. #}
+  {{<site.tags tags={page.taxonomies | get(key="tags", default=[])} cls="tags-narrow" />}}
 
   {%- if page.extra | get(key="share", default=true) %}
   {{<site.share title={page.title} url={page.permalink} />}}

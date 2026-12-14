@@ -27,9 +27,9 @@
 </li>
 {%- endcomponent site.entry %}
 
-{% component site.tags(tags: array) -%}
+{% component site.tags(tags: array, cls: string = "") -%}
 {%- if tags | length > 0 %}
-<ul class="tag-list">
+<ul class="tag-list{% if cls %} {{ cls }}{% endif %}">
   {%- for t in tags %}
   <li><a href="{{ get_taxonomy_url(kind="tags", term=t) }}">{{ t }}</a></li>
   {%- endfor %}
@@ -37,27 +37,40 @@
 {%- endif %}
 {%- endcomponent site.tags %}
 
-{# Table of contents: top-level headings plus one nested level. Hidden if < 2 headings. #}
+{# Table of contents: top-level headings plus one nested level. Hidden if < 2 headings.
+   Rendered twice: a plain list for the wide side column, and a closed <details>
+   for narrow screens so the article starts near the top. CSS shows one. #}
 {% component site.toc(toc: array) -%}
 {%- if toc | length > 1 %}
-<nav class="toc" aria-label="Contents">
+{%- set n = toc | length %}
+<nav class="toc toc-wide" aria-label="Contents">
   <h2>Contents</h2>
-  <ol>
-    {%- for h in toc %}
-    <li><a href="{{ h.permalink }}">{{ h.title }}</a>
-      {%- if h.children | length > 0 %}
-      <ol>
-        {%- for c in h.children %}
-        <li><a href="{{ c.permalink }}">{{ c.title }}</a></li>
-        {%- endfor %}
-      </ol>
-      {%- endif %}
-    </li>
-    {%- endfor %}
-  </ol>
+  {{<site.toc_list toc={toc} />}}
 </nav>
+<details class="toc toc-narrow">
+  <summary>Contents ({{ n }} sections)</summary>
+  <nav aria-label="Contents">
+  {{<site.toc_list toc={toc} />}}
+  </nav>
+</details>
 {%- endif %}
 {%- endcomponent site.toc %}
+
+{% component site.toc_list(toc: array) -%}
+<ol>
+  {%- for h in toc %}
+  <li><a href="{{ h.permalink }}">{{ h.title }}</a>
+    {%- if h.children | length > 0 %}
+    <ol>
+      {%- for c in h.children %}
+      <li><a href="{{ c.permalink }}">{{ c.title }}</a></li>
+      {%- endfor %}
+    </ol>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ol>
+{%- endcomponent site.toc_list %}
 
 {#
 Image from a post's own folder, published as a resized WebP (originals aren't
