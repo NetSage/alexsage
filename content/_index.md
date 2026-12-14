@@ -5,6 +5,8 @@ title = "Home"
 about_heading = "About Me"
 # 480px WebP, shown at up to 240px.
 avatar = "avatar.webp"
+# One line shown above the post list on phones, linking to the full about text.
+intro = "I’m Alex, a husband, father, and resident of Madison, WI."
 avatar_alt = "Illustrated portrait of Alex: a bearded man in a blue hooded jacket with a DAD name patch and a leafy cloak, holding a glowing staff topped with a game controller, with pixel-art mountains behind him."
 +++
 Hello,

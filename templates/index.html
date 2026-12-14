@@ -6,6 +6,20 @@
 {#- The header already shows the name, so the page heading is for screen readers only. #}
 <h1 class="visually-hidden">{{ config.title }}</h1>
 
+{#- Narrow screens: a one-line intro with the avatar above the lists, since the
+    full about column comes after them. Text is extra.intro in content/_index.md. #}
+{%- set intro = section.extra | get(key="intro", default="") %}
+{%- set avatar = section.extra | get(key="avatar", default="") %}
+{%- if intro %}
+<div class="hello">
+  {%- if avatar %}
+  {%- set av = resize_image(path=avatar, width=480, height=480, op="fit", format="webp", quality=75) %}
+  <img src="{{ av.url }}" alt="" width="72" height="72" decoding="async">
+  {%- endif %}
+  <p>{{ intro }}<br><a href="#about-heading">More about me</a></p>
+</div>
+{%- endif %}
+
 <div class="home-grid">
 <div class="home-lists">
 {% set blog = get_section(path="blog/_index.md") %}
@@ -33,7 +47,6 @@
 {%- if section.content %}
 <aside class="about" aria-labelledby="about-heading">
   <h2 id="about-heading">{{ section.extra | get(key="about_heading", default="About Me") }}</h2>
-  {%- set avatar = section.extra | get(key="avatar", default="") %}
   {%- if avatar %}
   {#- Source lives in content/ (CC BY with the rest of content). Only the
       processed copy is published. #}

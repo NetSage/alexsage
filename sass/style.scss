@@ -28,7 +28,7 @@ $wide: 64rem;         // breakpoint for the side column
   --bg: #121722;      // night
   --bg-alt: #1a2131;
   --text: #e3dccb;
-  --muted: #9aa5ba;
+  --muted: #aba290;    // warm gray, 7.1:1 on --bg
   --border: #524a36;  // dim gold-gray
   --link: #6cc3d0;    // cyan
   --gold: #d9b45a;
@@ -155,9 +155,7 @@ th, td {
 }
 th {
   font-family: $sans;
-  font-size: 0.8em;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 0.85em;
   color: var(--muted);
   font-weight: normal;
 }
@@ -200,6 +198,14 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   font-size: 0.78rem;
 }
 
+// Sentence-case sans for interface text. Spaced caps are kept for the site
+// title and nav only.
+%ui {
+  font-family: $sans;
+  font-size: 0.85rem;
+  letter-spacing: 0.01em;
+}
+
 %meta {
   font-family: $mono;
   font-size: 0.8rem;
@@ -212,7 +218,7 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   top: -3rem;
   padding: 0.5rem 0.75rem;
   background: var(--bg-alt);
-  @extend %caps;
+  @extend %ui;
   z-index: 10;
   &:focus { top: 1rem; }
 }
@@ -362,6 +368,17 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   .about-avatar { width: 100%; max-width: $aside; height: auto; }
 }
 
+// Phone-only intro above the home lists (the about column is below them).
+.hello {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin: -0.5rem 0 2.25rem;
+  img { width: 72px; height: 72px; flex: none; border-radius: 2px; }
+  p { margin: 0; font-size: 1rem; }
+  a { @extend %ui; display: inline-block; margin-top: 0.3rem; }
+}
+
 .section-header { margin-bottom: 2rem; }
 // Keep any intro text on list pages and the 404 at reading width.
 .section-header > :not(h1),
@@ -408,7 +425,7 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
 }
 
 .more {
-  @extend %caps;
+  @extend %ui;
   margin-top: 0.75rem;
 }
 
@@ -429,7 +446,7 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   &:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; border-color: var(--link); }
 }
 .search-row button {
-  @extend %caps;
+  @extend %ui;
   background: none;
   border: 1px solid var(--border);
   color: var(--text);
@@ -470,6 +487,18 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   color: var(--gold);
   font-family: $serif;
 }
+// Where supported, sink the initial exactly three lines (Chrome, Safari).
+// Others keep the float above.
+@supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+  .prose > p:first-of-type::first-letter {
+    float: none;
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0 0.12em 0 0;
+    -webkit-initial-letter: 3;
+    initial-letter: 3;
+  }
+}
 
 .marginalia {
   font-size: 0.95rem;
@@ -480,7 +509,7 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   &:not(:has(*)) { display: none; }
 
   h2 {
-    @extend %caps;
+    @extend %ui;
     font-variant: normal;
     color: var(--muted);
     margin: 0 0 0.4rem;
@@ -491,7 +520,27 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   ol, ul { margin: 0; padding-left: 1.1em; }
   ol ol { padding-left: 1em; font-size: 0.95em; }
   li { margin: 0.15em 0; }
+
+  // Contents: ink links with muted numbers; teal only on hover.
+  .toc > ol, .toc nav > ol { padding-left: 1.6em; }
+  .toc li::marker { font-family: $mono; font-size: 0.8em; color: var(--muted); }
+  .toc a {
+    color: var(--text);
+    text-decoration: none;
+    &:hover, &:focus-visible { color: var(--link); text-decoration: underline; }
+  }
 }
+
+// Narrow screens: contents fold into a closed <details> and the tags move
+// below the article. Wide screens: plain list and tags in the side column.
+.toc-wide, .marginalia .tag-list.tags-wide { display: none; }
+.toc-narrow summary {
+  @extend %ui;
+  color: var(--muted);
+  cursor: pointer;
+}
+.toc-narrow[open] summary { margin-bottom: 0.4rem; }
+.tags-narrow { margin: 2rem 0 0; }
 
 .tag-list,
 .marginalia .tag-list {
@@ -499,21 +548,20 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.2rem 0.9rem;
   li { margin: 0; }
   a {
     font-family: $mono;
     font-size: 0.78rem;
+    color: var(--muted);
     text-decoration: none;
-    border: 1px solid var(--border);
-    padding: 0.05em 0.5em;
-    &::before { content: "#"; color: var(--muted); }
-    &:hover { border-color: var(--link); }
+    &::before { content: "#"; }
+    &:hover, &:focus-visible { color: var(--link); text-decoration: underline; }
   }
 }
 
 .pager {
-  @extend %caps;
+  @extend %ui;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -563,7 +611,7 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
     color: var(--muted);
   }
   a, button {
-    @extend %caps;
+    @extend %ui;
     color: var(--muted);
     text-decoration: none;
     &:hover, &:focus-visible {
@@ -596,7 +644,7 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
 }
 .comments-note { @extend %meta; }
 .comments-load {
-  @extend %caps;
+  @extend %ui;
   background: none;
   border: 1px solid var(--border);
   color: var(--text);
@@ -618,6 +666,9 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
     align-items: start;
   }
   .about h2 { margin-top: 0; }
+  .hello, .toc-narrow, .tag-list.tags-narrow { display: none; }
+  .toc-wide { display: block; }
+  .marginalia .tag-list.tags-wide { display: flex; }
 
   .article {
     display: grid;
@@ -703,7 +754,7 @@ pre > code[data-name]::before {
     content: "Notes";
     display: block;
     margin-bottom: 0.5rem;
-    @extend %caps;
+    @extend %ui;
     color: var(--muted);
   }
   ol { padding-left: 1.5em; margin: 0; }
