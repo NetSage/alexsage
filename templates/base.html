@@ -101,7 +101,12 @@
     <p>Content licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>.
        Powered by <a href="https://www.getzola.org/">Zola</a>.
        Feeds: <a href="{{ get_url(path="atom.xml", trailing_slash=false) }}">Atom</a>,
-       <a href="{{ get_url(path="rss.xml", trailing_slash=false) }}">RSS</a>.</p>
+       <a href="{{ get_url(path="rss.xml", trailing_slash=false) }}">RSS</a>.
+       {%- if config.extra | get(key="indieweb_webring", default=false) %}
+       <span class="webring"><a href="https://xn--sr8hvo.ws/previous" aria-label="Previous site in the IndieWeb webring">←</a>
+       <a href="https://xn--sr8hvo.ws/">IndieWeb webring</a>
+       <a href="https://xn--sr8hvo.ws/next" aria-label="Next site in the IndieWeb webring">→</a></span>
+       {%- endif %}</p>
   </footer>
 </body>
 </html>

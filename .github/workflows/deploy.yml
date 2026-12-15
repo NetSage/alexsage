@@ -26,6 +26,9 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@v7
+        with:
+          # Full history, so "Send webmentions" can see what a push changed.
+          fetch-depth: 0
 
       - name: Download and verify Zola
         env:
@@ -68,3 +71,18 @@ jobs:
       - name: Remove key
         if: always()
         run: rm -f ~/.ssh/id_ed25519
+
+      # Tell sites linked from new or edited posts and notes that this site
+      # links to them. Push runs only (the daily rebuild changes no posts).
+      # Never fails the deploy. See scripts/send-webmentions.py.
+      - name: Send webmentions
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            git diff --name-status "$BEFORE" "$GITHUB_SHA" -- content/ | python3 scripts/send-webmentions.py
+          else
+            echo "No earlier commit to compare with; skipping."
+          fi

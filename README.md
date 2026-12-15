@@ -57,6 +57,13 @@ posts and notes are h-entries, and the Blog and Notes lists are h-feeds.
   time (no JavaScript). The deploy workflow also runs daily, so new ones
   appear within a day. Empty = off.
 
+- Outgoing webmentions: after each push, the deploy workflow runs
+  `scripts/send-webmentions.py` (Python standard library only) on the posts
+  and notes the push added or changed, and notifies every page linked from
+  their body that accepts webmentions.
+- `indieweb_webring = true` shows the IndieWeb webring's previous/next links
+  in the footer.
+
 ## Sharing and link previews
 
 Posts and notes end with a line of share links: Email, Copy link, Bluesky,
