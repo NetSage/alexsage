@@ -1,1 +1,11 @@
 ErrorDocument 404 /404.html
+
+# NearlyFreeSpeech's front-end cache keeps pages it has no cache headers for,
+# so a deploy could take a while to show (and IndieLogin / webmention.io would
+# see the old page). Pages and feeds: cache for 5 minutes. Other files
+# (images, CSS with ?h= cache-busting) keep the default.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|xml|json)$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+</IfModule>
