@@ -18,6 +18,15 @@
   <link rel="icon" href="{{ get_url(path="favicon.ico", trailing_slash=false) }}" sizes="32x32">
   <link rel="icon" href="{{ get_url(path="favicon.svg", trailing_slash=false) }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ get_url(path="apple-touch-icon.png", trailing_slash=false) }}">
+  {#- IndieWeb: profiles that link back to this site (identity, IndieLogin
+      sign-in, Mastodon verification) and where to send webmentions. #}
+  {%- for me in config.extra | get(key="rel_me", default=[]) %}
+  <link rel="me" href="{{ me }}">
+  {%- endfor %}
+  {%- set wm_user = config.extra | get(key="webmention_username", default="") %}
+  {%- if wm_user %}
+  <link rel="webmention" href="https://webmention.io/{{ wm_user }}/webmention">
+  {%- endif %}
   <link rel="stylesheet" href="{{ get_url(path="style.css", cachebust=true) }}">
   {#- Tag pages add their own tag's feeds to this block. #}
   {% block feeds %}<link rel="alternate" type="application/atom+xml" title="{{ config.title }} (Atom)" href="{{ get_url(path="atom.xml", trailing_slash=false) }}">

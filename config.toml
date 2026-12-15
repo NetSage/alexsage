@@ -65,3 +65,15 @@ fastcomments_tenant_id = "pwsLA_r4lUj"
 # Leave empty for no default image.
 og_default_image = "avatar.webp"
 og_default_image_alt = "Illustrated portrait of Alex."
+
+# IndieWeb. Profiles elsewhere that are yours and link back to this site. Each
+# becomes <link rel="me"> on every page. IndieLogin.com (used to sign in to
+# webmention.io and other IndieWeb tools) checks these; the GitHub profile's
+# website field must be https://alexsage.com for that to work. A Mastodon
+# profile listed here shows the site as verified once the profile links here.
+rel_me = ["https://github.com/NetSage"]
+
+# webmention.io account name (usually the domain). Set after signing in at
+# webmention.io. Adds the webmention endpoint to every page and shows received
+# mentions under posts and notes (fetched at build time). Empty = off.
+webmention_username = ""

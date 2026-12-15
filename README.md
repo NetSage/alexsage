@@ -43,6 +43,19 @@ comments off for one page with `comments = false` under `[extra]` in its front
 matter. Comments are tied to the page's path, so renaming a post's slug
 detaches its comments. Moderate in the FastComments dashboard.
 
+## IndieWeb
+
+Pages carry microformats2: the home page's about column is the site's h-card,
+posts and notes are h-entries, and the Blog and Notes lists are h-feeds.
+
+- `rel_me` in `config.toml` `[extra]` lists profiles elsewhere that link back
+  here (`<link rel="me">` on every page). IndieLogin.com uses them to sign in
+  to webmention.io and other IndieWeb tools.
+- `webmention_username` turns on webmentions through
+  [webmention.io](https://webmention.io/): the endpoint link on every page,
+  and a Mentions section under posts and notes. Mentions are fetched at build
+  time (no JavaScript), so new ones appear on the next deploy. Empty = off.
+
 ## Sharing and link previews
 
 Posts and notes end with a line of share links: Email, Copy link, Bluesky,

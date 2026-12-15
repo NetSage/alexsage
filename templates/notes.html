@@ -7,8 +7,9 @@
 {% block body_class %}section notes{% endblock %}
 
 {% block content %}
+<div class="h-feed">
 <header class="section-header">
-  <h1>{{ section.title }}</h1>
+  <h1 class="p-name">{{ section.title }}</h1>
   {{ section.content | safe }}
 </header>
 
@@ -16,4 +17,5 @@
 <ul class="entry-list">
   {% for p in section.pages %}{{<site.entry p={p} note={true} />}}{% else %}<li>No notes yet.</li>{% endfor %}
 </ul>
+</div>
 {% endblock %}

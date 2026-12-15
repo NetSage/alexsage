@@ -1,37 +1,45 @@
 {# Shared components (Tera 2 / Zola 0.23). Zola discovers these automatically; no import needed. #}
 
-{% component site.date(value: string) -%}
-<time datetime="{{ value }}">{{ value | date(format="%B %-d, %Y") }}</time>
+{# cls adds microformats classes, e.g. "dt-published". #}
+{% component site.date(value: string, cls: string = "") -%}
+<time{% if cls %} class="{{ cls }}"{% endif %} datetime="{{ value }}">{{ value | date(format="%B %-d, %Y") }}</time>
 {%- endcomponent site.date %}
 
 {% component site.status(status: string) -%}
 <span class="status status-{{ status | slugify }}">{{ status }}</span>
 {%- endcomponent site.status %}
 
-{# One item in a post/note listing. note=true shows status and "tended" date. #}
+{# One item in a post/note listing. note=true shows status and "tended" date.
+   Marked up as an h-entry (microformats2), so the list reads as an h-feed. #}
 {% component site.entry(p, note: bool = false) -%}
-<li class="entry">
-  <a class="entry-title" href="{{ p.permalink }}">{{ p.title }}</a>
+<li class="entry h-entry">
+  <a class="entry-title p-name u-url" href="{{ p.permalink }}">{{ p.title }}</a>
   <span class="entry-meta">
     {%- if note -%}
       {%- set status = p.extra | get(key="status", default="") -%}
       {%- if status %} {{<site.status status={status} />}}{% endif %}
-      tended {{<site.date value={p.updated or p.date} />}}
+      {%- if p.updated %}
+      tended {{<site.date value={p.updated} cls="dt-updated" />}}
+      {%- else %}
+      tended {{<site.date value={p.date} cls="dt-published" />}}
+      {%- endif -%}
     {%- else -%}
-      {{<site.date value={p.date} />}}
+      {{<site.date value={p.date} cls="dt-published" />}}
     {%- endif -%}
   </span>
   {%- if p.description %}
-  <p class="entry-desc">{{ p.description }}</p>
+  <p class="entry-desc p-summary">{{ p.description }}</p>
   {%- endif %}
 </li>
 {%- endcomponent site.entry %}
 
-{% component site.tags(tags: array, cls: string = "") -%}
+{# mf=true marks the tags as the h-entry's categories. Pages render the tag
+   list twice (wide and narrow layouts), so only one copy sets it. #}
+{% component site.tags(tags: array, cls: string = "", mf: bool = false) -%}
 {%- if tags | length > 0 %}
 <ul class="tag-list{% if cls %} {{ cls }}{% endif %}">
   {%- for t in tags %}
-  <li><a href="{{ get_taxonomy_url(kind="tags", term=t) }}">{{ t }}</a></li>
+  <li><a{% if mf %} class="p-category"{% endif %} href="{{ get_taxonomy_url(kind="tags", term=t) }}">{{ t }}</a></li>
   {%- endfor %}
 </ul>
 {%- endif %}
@@ -358,3 +366,87 @@ Turn off on one page with:
 })();
 </script>
 {%- endcomponent site.share %}
+
+{#
+Microformats2 author for a post or note's h-entry: a hidden h-card naming the
+site's author and linking to the home page, where the full h-card is. Hidden
+elements are still read by microformats parsers. Goes in the article header so
+it doesn't become an item in the article's grid.
+#}
+{% component site.author(@config) -%}
+<p class="p-author h-card" hidden><a class="p-name u-url" href="{{ get_url(path="@/_index.md") }}">{{ config.author }}</a></p>
+{%- endcomponent site.author %}
+
+{#
+Webmentions: replies, likes, reposts and links to this page from other sites,
+collected by webmention.io and fetched at build time (one request per post or
+note, no JavaScript and nothing loaded from webmention.io by readers). New
+mentions show up on the next deploy. Off until config.extra.webmention_username
+is set. If webmention.io can't be reached the build carries on without them.
+Author photos are left out on purpose: they'd be hotlinked from other sites.
+Links from senders are only used when they are http(s) URLs. Asks for both forms of the page URL, with and without the trailing slash,
+because senders link to either.
+#}
+{% component site.webmentions(url: string, @config) -%}
+{%- set user = config.extra | get(key="webmention_username", default="") %}
+{%- if user %}
+{%- if url is ending_with(pat="/") %}{% set bare = url[:-1] %}{% else %}{% set bare = url ~ "/" %}{% endif %}
+{%- set api = "https://webmention.io/api/mentions.jf2?per-page=1000&sort-by=published&sort-dir=up&target[]=" ~ (url | urlencode_strict) ~ "&target[]=" ~ (bare | urlencode_strict) %}
+{%- set data = load_data(url=api, format="json", required=false) %}
+{%- if data and data.children | length > 0 %}
+{%- set by_kind = data.children | group_by(attribute="wm-property") %}
+{%- set likes = by_kind | get(key="like-of", default=[]) %}
+{%- set reposts = by_kind | get(key="repost-of", default=[]) %}
+{#- Everything else: replies, links (mention-of) and bookmarks. #}
+{%- set talk = (data.children | length) - (likes | length) - (reposts | length) %}
+<section class="mentions" id="site-mentions" aria-labelledby="site-mentions-heading">
+  <h2 id="site-mentions-heading">Mentions</h2>
+  {%- for group in [["Liked by", likes, "p-like"], ["Reposted by", reposts, "p-repost"]] %}
+  {%- if group[1] | length > 0 %}
+  <p class="mentions-people"><span class="mentions-label">{{ group[0] }}</span>
+    {% for m in group[1] -%}
+    {%- if m.url is starting_with(pat="https://") or m.url is starting_with(pat="http://") -%}
+    <a class="{{ group[2] }} h-cite" href="{{ m.url }}" rel="nofollow ugc">{{<site.mention_name m={m} />}}</a>
+    {%- else %}{{<site.mention_name m={m} />}}{% endif %}{% if not loop.last %}, {% endif %}
+    {%- endfor %}</p>
+  {%- endif %}
+  {%- endfor %}
+  {%- if talk > 0 %}
+  <ol class="mentions-list">
+    {%- for m in data.children %}
+    {%- set kind = m["wm-property"] %}
+    {%- if kind not in ["like-of", "repost-of"] %}
+    <li class="h-cite {% if kind == "in-reply-to" %}p-comment{% else %}p-mention{% endif %}">
+      <p class="mentions-meta">
+        {%- set au = m.author and m.author.url or "" %}
+        {%- if au is starting_with(pat="https://") or au is starting_with(pat="http://") %}<a class="p-author h-card" href="{{ m.author.url }}" rel="nofollow ugc">{{<site.mention_name m={m} />}}</a>
+        {%- else %}<span class="p-author h-card">{{<site.mention_name m={m} />}}</span>{% endif %}
+        {%- set verb = kind == "in-reply-to" and "replied" or (kind == "bookmark-of" and "bookmarked this" or "linked here") %}
+        {%- if m.url is starting_with(pat="https://") or m.url is starting_with(pat="http://") %}
+        <a class="u-url" href="{{ m.url }}" rel="nofollow ugc">{{ verb }}</a>
+        {%- else %} {{ verb }}{% endif %}
+        {%- set when = m.published or m["wm-received"] %}
+        {%- if when %} · {{<site.date value={when} cls="dt-published" />}}{% endif %}</p>
+      {%- if m.content and m.content.text and kind != "bookmark-of" %}
+      <p class="p-content">{{ m.content.text | truncate(length=400) }}</p>
+      {%- endif %}
+    </li>
+    {%- endif %}
+    {%- endfor %}
+  </ol>
+  {%- endif %}
+</section>
+{%- endif %}
+{%- endif %}
+{%- endcomponent site.webmentions %}
+
+{# A webmention author's name, falling back to their site's or the post's domain. #}
+{% component site.mention_name(m) -%}
+{%- if m.author and m.author.name %}{{ m.author.name }}
+{%- else %}
+{%- set site = m.author and m.author.url or m.url or "" %}
+{%- if site is starting_with(pat="https://") or site is starting_with(pat="http://") -%}
+{{ site | replace(from="https://", to="") | replace(from="http://", to="") | split(pat="/") | first }}
+{%- else %}Someone{% endif %}
+{%- endif %}
+{%- endcomponent site.mention_name %}

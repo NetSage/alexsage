@@ -25,16 +25,16 @@
 {% set blog = get_section(path="blog/_index.md") %}
 {% set notes = get_section(path="notes/_index.md") %}
 
-<section class="recent" aria-labelledby="recent-posts">
-  <h2 id="recent-posts">Recent posts</h2>
+<section class="recent h-feed" aria-labelledby="recent-posts">
+  <h2 id="recent-posts" class="p-name">Recent posts</h2>
   <ul class="entry-list">
     {% for p in blog.pages[:5] %}{{<site.entry p={p} />}}{% else %}<li>No posts yet.</li>{% endfor %}
   </ul>
   <p class="more"><a href="{{ blog.permalink }}">All posts</a></p>
 </section>
 
-<section class="recent" aria-labelledby="recent-notes">
-  <h2 id="recent-notes">Recently tended notes</h2>
+<section class="recent h-feed" aria-labelledby="recent-notes">
+  <h2 id="recent-notes" class="p-name">Recently tended notes</h2>
   <ul class="entry-list">
     {% for p in notes.pages[:5] %}{{<site.entry p={p} note={true} />}}{% else %}<li>No notes yet.</li>{% endfor %}
   </ul>
@@ -45,15 +45,21 @@
 {#- About text is the body of content/_index.md. Wide screens: right-hand
     column, like the marginalia on posts. Narrow screens: after the lists. #}
 {%- if section.content %}
-<aside class="about" aria-labelledby="about-heading">
+{#- The about column is also the site's h-card (microformats2): who runs
+    the site, for IndieWeb sign-in, readers and webmention senders. #}
+<aside class="about h-card" aria-labelledby="about-heading">
+  <data class="p-name" value="{{ config.author }}"></data>
+  <data class="u-url u-uid" value="{{ get_url(path="@/_index.md") }}"></data>
   <h2 id="about-heading">{{ section.extra | get(key="about_heading", default="About Me") }}</h2>
   {%- if avatar %}
   {#- Source lives in content/ (CC BY with the rest of content). Only the
       processed copy is published. #}
   {%- set av = resize_image(path=avatar, width=480, height=480, op="fit", format="webp", quality=75) %}
-  <img class="about-avatar" src="{{ av.url }}" alt="{{ section.extra | get(key="avatar_alt", default="") }}" width="240" height="240" decoding="async">
+  <img class="about-avatar u-photo" src="{{ av.url }}" alt="{{ section.extra | get(key="avatar_alt", default="") }}" width="240" height="240" decoding="async">
   {%- endif %}
+  <div class="about-text p-note">
   {{ section.content | safe }}
+  </div>
 </aside>
 {%- endif %}
 </div>
