@@ -76,4 +76,4 @@ rel_me = ["https://github.com/NetSage"]
 # webmention.io account name (usually the domain). Set after signing in at
 # webmention.io. Adds the webmention endpoint to every page and shows received
 # mentions under posts and notes (fetched at build time). Empty = off.
-webmention_username = ""
+webmention_username = "alexsage.com"
