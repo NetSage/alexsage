@@ -81,3 +81,8 @@ rel_me = [
 # webmention.io. Adds the webmention endpoint to every page and shows received
 # mentions under posts and notes (fetched at build time). Empty = off.
 webmention_username = "alexsage.com"
+
+# Footer links for the IndieWeb webring (xn--sr8hvo.ws). Join first by signing
+# in there with alexsage.com; the ring finds the previous/next site from the
+# page the click came from.
+indieweb_webring = true

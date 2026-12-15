@@ -336,6 +336,7 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   background: linear-gradient(var(--border), var(--border)) center top / calc(100% - 3rem) 1px no-repeat;
   p { margin: 0; }
   .logo { width: 1.5rem; height: 1.5rem; }
+  .webring { white-space: nowrap; }
 }
 
 // ---------- Listings ----------
