@@ -54,7 +54,8 @@ posts and notes are h-entries, and the Blog and Notes lists are h-feeds.
 - `webmention_username` turns on webmentions through
   [webmention.io](https://webmention.io/): the endpoint link on every page,
   and a Mentions section under posts and notes. Mentions are fetched at build
-  time (no JavaScript), so new ones appear on the next deploy. Empty = off.
+  time (no JavaScript). The deploy workflow also runs daily, so new ones
+  appear within a day. Empty = off.
 
 ## Sharing and link previews
 

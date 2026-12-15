@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily rebuild so new webmentions (fetched at build time) show up without a
+  # new commit. 11:23 UTC = 5:23 AM Central (6:23 AM during daylight time).
+  # GitHub pauses scheduled runs after 60 days with no commits to the repo.
+  schedule:
+    - cron: "23 11 * * *"
 
 permissions:
   contents: read
@@ -54,7 +59,9 @@ jobs:
           NFSN_USER: ${{ secrets.NFSN_USER }}
           NFSN_HOST: ${{ secrets.NFSN_HOST }}
         run: |
-          rsync -rlz --delete --exclude='/.well-known/' \
+          # --checksum: send only files whose content changed. Without it every
+          # file has a new timestamp after each build and gets re-sent.
+          rsync -rlz --checksum --delete --exclude='/.well-known/' \
             -e "ssh -i $HOME/.ssh/id_ed25519 -o IdentitiesOnly=yes" \
             public/ "${NFSN_USER}@${NFSN_HOST}:/home/public/"
 

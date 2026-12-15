@@ -15,4 +15,4 @@ fi
 NFSN_HOST="${NFSN_HOST:-ssh.nyc1.nearlyfreespeech.net}"
 
 zola build
-rsync -rlz --delete --exclude='/.well-known/' public/ "$NFSN_USER@$NFSN_HOST:/home/public/"
+rsync -rlz --checksum --delete --exclude='/.well-known/' public/ "$NFSN_USER@$NFSN_HOST:/home/public/"
