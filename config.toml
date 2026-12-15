@@ -71,7 +71,11 @@ og_default_image_alt = "Illustrated portrait of Alex."
 # webmention.io and other IndieWeb tools) checks these; the GitHub profile's
 # website field must be https://alexsage.com for that to work. A Mastodon
 # profile listed here shows the site as verified once the profile links here.
-rel_me = ["https://github.com/NetSage"]
+rel_me = [
+  "https://github.com/NetSage",
+  # Bluesky, by account ID (DID) so the link survives a handle change.
+  "https://bsky.app/profile/did:plc:3l33xnoncwwajrksan35omxb",
+]
 
 # webmention.io account name (usually the domain). Set after signing in at
 # webmention.io. Adds the webmention endpoint to every page and shows received
