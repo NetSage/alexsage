@@ -363,7 +363,7 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
     border-bottom: 1px solid var(--border);
   }
   p { margin: 0 0 0.75rem; }
-  > :last-child { margin-bottom: 0; }
+  > :last-child, .about-text > :last-child { margin-bottom: 0; }
   img { display: block; border-radius: 2px; margin-bottom: 0.75rem; }
   .about-avatar { width: 100%; max-width: $aside; height: auto; }
 }
@@ -634,6 +634,36 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   &:empty { display: none; }
 }
 
+// ---------- Webmentions ----------
+// Received by webmention.io, rendered at build time (site.webmentions).
+
+.mentions {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  h2 { margin-top: 0; }
+}
+.mentions-people { margin: 0 0 0.6rem; }
+.mentions-label {
+  @extend %ui;
+  color: var(--muted);
+  margin-right: 0.5em;
+}
+.mentions-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  > li {
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .p-content { margin: 0.3rem 0 0; }
+}
+.mentions-meta {
+  @extend %meta;
+  margin: 0;
+}
+
 // ---------- Comments ----------
 
 .comments {
@@ -677,6 +707,7 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
       "header header"
       "prose  aside"
       "share  ."
+      "mentions ."
       "comments ."
       "pager  pager";
     column-gap: 3rem;
@@ -685,6 +716,7 @@ figcaption { font-family: $sans; font-size: 0.85rem; color: var(--muted); margin
   .article-header { grid-area: header; }
   .prose { grid-area: prose; }
   .share { grid-area: share; }
+  .mentions { grid-area: mentions; }
   .comments { grid-area: comments; }
   .pager { grid-area: pager; }
   .marginalia {

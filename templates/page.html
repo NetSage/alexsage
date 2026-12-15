@@ -7,23 +7,29 @@
 {% block body_class %}post{% endblock %}
 
 {% block content %}
-<article class="article">
+<article class="article h-entry">
   <header class="article-header">
-    <h1>{{ page.title }}</h1>
+    <h1 class="p-name">{{ page.title }}</h1>
+    {#- Microformats for IndieWeb readers: author, permalink and summary. #}
+    {{<site.author />}}
+    <data class="u-url u-uid" value="{{ page.permalink }}"></data>
+    {%- if page.description %}
+    <data class="p-summary" value="{{ page.description }}"></data>
+    {%- endif %}
     <p class="article-meta">
-      {% if page.date %}{{<site.date value={page.date} />}}{% endif %}
-      {% if page.updated and page.updated != page.date %}· updated {{<site.date value={page.updated} />}}{% endif %}
+      {% if page.date %}{{<site.date value={page.date} cls="dt-published" />}}{% endif %}
+      {% if page.updated and page.updated != page.date %}· updated {{<site.date value={page.updated} cls="dt-updated" />}}{% endif %}
       · {{ page.reading_time }} min read
     </p>
   </header>
 
   <aside class="marginalia">
     {{<site.toc toc={page.toc} />}}
-    {{<site.tags tags={page.taxonomies | get(key="tags", default=[])} cls="tags-wide" />}}
+    {{<site.tags tags={page.taxonomies | get(key="tags", default=[])} cls="tags-wide" mf={true} />}}
     {{<site.backlinks links={page.backlinks} />}}
   </aside>
 
-  <div class="prose">
+  <div class="prose e-content">
     {{ page.content | safe }}
   </div>
 
@@ -33,6 +39,8 @@
   {%- if page.extra | get(key="share", default=true) %}
   {{<site.share title={page.title} url={page.permalink} />}}
   {%- endif %}
+
+  {{<site.webmentions url={page.permalink} />}}
 
   {%- set fc_tenant = config.extra | get(key="fastcomments_tenant_id", default="") %}
   {%- set fc_on = page.extra | get(key="comments", default=true) %}
