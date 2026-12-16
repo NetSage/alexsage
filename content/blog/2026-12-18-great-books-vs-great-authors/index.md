@@ -1,10 +1,10 @@
 +++
 title = "Great Books vs Great Authors"
-date = 2026-12-18
+date = 2026-12-16
 draft = true
 
 [taxonomies]
-tags = [ "books", "fantasy", "sci-fi", "Brandon Sanderson", "The Lord of the Rings", "Dune" ]
+tags = [ "books", "fantasy", "sci-fi", "Brandon Sanderson", "The Lord of the Rings", "Dune", "Red Rising Saga" ]
 +++
 
 As a fan of fantasy since the early days and eventual lover of science fiction we live a great time.  We have a lot of great authors and as a product of those great stories and worlds.
@@ -32,3 +32,27 @@ What makes him my favorite though is two things.  First his writing style isn't 
 Secondly, he keeps his fans engaged and in the loop!  If you look at his acknowledgement sections, they're insanely long with alpha, beta, etc readers.  He takes feedback and listens to it.  Talks to his fans like they're people on a journey with him not fans he has to beat off.  He keeps them updated on where he is in regard to projects with regular updates.
 
 Then despite all this success he isn't out here gouging people or half assing stuff.  He's grown a company based around his book.  Ran one of the most successful kickstarters ever with a great value proposition for big fans. Continues to teach at a local college.  I just love this man from a fans perspective and highly recommend basically all of his work.  Including the Mistborn TV adaptation that's still years away.  Because he's highly involved and it's taken this long because he recognizes TV and Movies are very different than books so wants to make sure it's all done right.
+
+## My Favorite Books
+
+While I love Brandon Sanderson I don't actual think he has made written my favorite story.  That honor goes to [The Red Rising Saga by Pierce Brown](https://www.piercebrown.com/redrisingsaga).  I'm going to try and avoid spoilers so sorry if I'm vague going forward.
+
+What makes this series great to me is much like Dune a lot of it feels very plausible.  From the tech they use to the treatment of people and the effects of those treatments.  It doesn't go too far with things like FTL (faster than light) travel.  So it's basically all taking place in our solar system despite being about 3000 years in our future (we don't know for sure).
+
+Once the story begins though the time jumps aren't crazy like Dune as we are following a few individuals basically through their lives with an obvious main character.  Despite all this narrow viewpoint it doesn't shy away from big picture stuff.  Keeping track of a whole solar system is a lot of work when basically every planet has a large population.
+
+A lot of the plot and story line feels relevant to both the current times and the past and the future.  But that's humanity we repeat our mistakes just slightly different every time it seems.  We love stories that we can connect and resonate with.  But it doesn't get too big for people like my wife where they feel like they'll have a hard time following it I feel.  Or trying to different worlds with different rules into a different universe like Sanderson.  He lets the story flow, breath, and build itself at a great digestible pace.
+
+## My Fears
+
+What he does take from Sanderson is not getting bogged down in the weeds on unnecessary details in my opinion.  What he takes from most other authors is he isn't popping a whole huge novel out every year like Sanderson (again the guy is a beast).  My only fear though is he fall into the trap many authors seem to with success and that's one of two things.
+
+First they are afraid to end the story.  They feel like they need to tie up every loose end or keep the story going because they just have to.  At time like this I think of the saying "a great artist is one who knows when to stop painting."  If you don't know how to end the story it will upset the fans. A good example of this is The Game of Thrones TV show.
+
+Which leads to my second issue and that's the fear of failure.  The Song of Ice and Fire has been waiting for a book for since 2011.  Or another series I loved was the [Kingkiller Chronical by Patrick Rothfuss](https://patrickrothfuss.com/) but it's also been waiting for another installment since 2011 ironically.  I just don't know what else could be holding these clearly great authors back.  They built these fantastic worlds that people fell in love with just to let them slowly die?
+
+## Closing Thoughts
+
+I don't think that will happen with The Red Rising Saga though.  Supposedly the final installment of the series already well into being done (over 1000 pages).  It's also possibly getting a movie deal? But despite that he probably won't become my favorite author.
+
+It's not that he ignores or fights off his fans.  But he's no Sanderson who literally gives the fans everything they I want.  He doesn't hold things back, does podcasts, answers questions, and again just writes at an insane speed (without dropping the quality). While he does have epic novels like the Stormlight Archive this might be what prevents him from having my favorite books though.  He's pulled and inspired in too many directions to flesh something out to such a degree and refinement that it has people waiting over a decade for a sequel.
