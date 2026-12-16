@@ -2,7 +2,7 @@
 title = "Great Books vs Great Authors"
 date = 2026-12-16
 description = "Dune and Tolkien built the genres, Brandon Sanderson is my favorite author, and Red Rising is my favorite series. Why those aren't the same thing."
-draft = true
+draft = false
 
 [taxonomies]
 tags = [ "books", "fantasy", "sci-fi", "Brandon Sanderson", "The Lord of the Rings", "Dune", "Red Rising Saga" ]
