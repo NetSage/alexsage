@@ -29,11 +29,16 @@
     {{<site.backlinks links={page.backlinks} />}}
   </aside>
 
-  {#- Markdown task lists render as bare disabled checkboxes with no label,
-      which screen readers and Lighthouse flag. Name them "Task"; the
-      checked state is announced on its own. #}
+  {#- Two accessibility fixes to Zola's Markdown output:
+      - Task-list checkboxes have no label. Name them "Task"; the checked
+        state is announced on its own.
+      - Long code lines scroll sideways, which keyboard users can only do
+        if the block can take focus (Safari doesn't do this on its own). #}
+  {%- set body = page.content
+      | replace(from='<input disabled="" type="checkbox"', to='<input disabled="" type="checkbox" aria-label="Task"')
+      | replace(from='<pre class="giallo"', to='<pre tabindex="0" class="giallo"') %}
   <div class="prose e-content">
-    {{ page.content | replace(from='<input disabled="" type="checkbox"', to='<input disabled="" type="checkbox" aria-label="Task"') | safe }}
+    {{ body | safe }}
   </div>
 
   {#- Narrow screens show the tags here instead of above the article. #}
