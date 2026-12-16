@@ -793,7 +793,13 @@ pre > code[data-name]::before {
   ol { padding-left: 1.5em; margin: 0; }
   li::marker { font-family: $mono; font-size: 0.85em; color: var(--gold); }
   li p { margin: 0 0 0.5em; }
-  a[href*="#fr-"] { text-decoration: none; color: var(--gold); }
+  // Back-links are underlined so they don't rely on color alone (WCAG 1.4.1).
+  a[href*="#fr-"] {
+    color: var(--gold);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
 }
 // Keep a jumped-to footnote or marker clear of the viewport edge.
 .footnotes li, .footnote-reference { scroll-margin-top: 2rem; }

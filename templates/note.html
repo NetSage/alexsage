@@ -30,8 +30,11 @@
     {{<site.backlinks links={page.backlinks} />}}
   </aside>
 
+  {#- Markdown task lists render as bare disabled checkboxes with no label,
+      which screen readers and Lighthouse flag. Name them "Task"; the
+      checked state is announced on its own. #}
   <div class="prose e-content">
-    {{ page.content | safe }}
+    {{ page.content | replace(from='<input disabled="" type="checkbox"', to='<input disabled="" type="checkbox" aria-label="Task"') | safe }}
   </div>
 
   {#- Narrow screens show the tags here instead of above the article. #}
