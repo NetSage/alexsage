@@ -1,6 +1,6 @@
 +++
 title = "Beginning My 3D Printing Journey"
-date = 2026-12-22
+date = 2026-12-26
 draft = true
 
 [taxonomies]
@@ -39,6 +39,14 @@ Some isopropyl alcohol just to clean the plate.  Also some glue sticks but so fa
 
 ## Thoughts So Far
 
-The QIDI Q2 is a nice value printer I feel.  But, I'm not sure I would recommend it to most people.  It was hard to get going because their tech kind of sucks.  Like they rely heavily on their website which makes sense except it simply couldn't handle the load on christmas.
+The QIDI Q2 is a nice value printer I feel.  But, I'm not sure I would recommend it to most people.  It was hard to get going because their tech kind of sucks.  Like they rely heavily on their website which makes sense except it simply couldn't handle the load on christmas.  Like I couldn't even use the phone app for basically anything (even the webcam in the printer).
 
 Shout to Orca Slicer for making it possible for me to print something that wasn't on the printer when it was shipped.  Which is also nice because QIDI doesn't have the biggest like 3D print share platform.  I believe you can import from other sites but it's not going to be like bamboo where you can probably find the majority of things.
+
+{{ <site.img src="/media/first_print.webp" alt="First 3D Print! Voran cube that came out pretty well." caption="Voran Cube" /> }}
+
+Is the benchmark model they send I did make it with the PLA they send with the printer as well.  Honestly came out pretty nice in my opinion.  I have made a couple other things already without issue but nothing of note so far.
+
+Once the QIDI box arrives and I setup Valve Oil firmware I might trying pushing it with a cool multi-color printer or something just to see.
+
+Shout out to my wife for this great gift.  Sorry to my wallet for all the money I'm spending on feeding it!
