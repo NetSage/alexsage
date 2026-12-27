@@ -27,4 +27,18 @@ Another advantage in my opinion is QIDI is pretty open with what you want to do 
 
 ## Everything Else
 
-Once it was confirmed I was getting it I basically asked for a bunch of stuff from my family to try make it so I could it right away.  The only issue with that is it's either expensive/out of stock (QIDI Box) and I don't
+Once it was confirmed I was getting it I basically asked for a bunch of stuff from my family to try make it so I could it right away.  The only issue with that is it's either expensive/out of stock (QIDI Box) and I don't multi-color printing personally.  So I asked for a lot of cheap and basic stuff like PLA filament for example.
+
+Now that Christmas has passed I can say it's good I ordered a lot though because while I got everything I asked for none of it was 3D printer related.
+
+I got a cheap Sunlu drier because working in plastics I know water is the enemy for most good materials.  It's honestly nothing special but it works easily, was cheap, and available on amazon for a quick delivery.  It will work until my QIDI box arrives.
+
+I ended up ordering a lot of PETG filament based on talking to people I know who have 3D printers.  I got some creality stuff again because it was cheap and amazon.  To hold me over until my QIDI filaments arrive.  Mainly just got that because I knew they would work out of the box well with their box and printer obviously.  I also did order a roll of ASA simply because the top needs a riser to keep the filament tube from rubbing.  Based on the bamboo's at work this isn't a QIDI problem but a common 3d printer manufacturer oversight or cheap out I'm guessing.
+
+Some isopropyl alcohol just to clean the plate.  Also some glue sticks but so far I haven't felt like they made much difference so stopped using them already (for now at least). Then some cheap spares just to minimize downtime like a hot end, nozzle, nozzle cleaners, and a plate.
+
+## Thoughts So Far
+
+The QIDI Q2 is a nice value printer I feel.  But, I'm not sure I would recommend it to most people.  It was hard to get going because their tech kind of sucks.  Like they rely heavily on their website which makes sense except it simply couldn't handle the load on christmas.
+
+Shout to Orca Slicer for making it possible for me to print something that wasn't on the printer when it was shipped.  Which is also nice because QIDI doesn't have the biggest like 3D print share platform.  I believe you can import from other sites but it's not going to be like bamboo where you can probably find the majority of things.
