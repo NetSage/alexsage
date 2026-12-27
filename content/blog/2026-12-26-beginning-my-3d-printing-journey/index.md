@@ -2,7 +2,7 @@
 title = "Beginning My 3D Printing Journey"
 date = 2026-12-26
 description = "My wife got me a QIDI Q2 for Christmas. Why I picked it over the Bambu Lab P2S and Centauri Carbon 2, and how it's going so far."
-draft = true
+draft = false
 
 [taxonomies]
 tags = [ "3D Printing", "QIDI" ]
