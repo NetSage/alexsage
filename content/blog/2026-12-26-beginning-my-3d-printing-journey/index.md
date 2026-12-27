@@ -30,9 +30,9 @@ Another advantage in my opinion is QIDI is pretty open with what you want to do 
 
 Once it was confirmed I was getting it I basically asked for a bunch of stuff from my family to try to make it so I could use it right away.  The only issue with that is it's either expensive/out of stock (QIDI Box) and I don't need multi-color printing personally.  So I asked for a lot of cheap and basic stuff like PLA filament for example.
 
-Now that Christmas has passed I can say it's good I ordered a lot though because while I got everything I asked for none of it was 3D printer related.
+Now that Christmas has passed I can say it's good I ordered a lot though because while I got great gifts, none of them were 3D printer related.
 
-I got a cheap Sunlu dryer because, working in plastics, I know water is the enemy for most good materials.  It's honestly nothing special but it works easily, was cheap, and available on Amazon for a quick delivery.  It will work until my QIDI Box arrives.
+I got a cheap Sunlu dryer because, working in plastics, I know water is the enemy for most good materials.  It's honestly nothing special but it works easily, was cheap, and available on Amazon for a quick delivery.  It will work until my QIDI Box arrives.  I ended up ordering the box even though I don't need multi-color because I realized basically every filament needs drying.  It can also automatically continue a print after a spool runs out.
 
 I ended up ordering a lot of PETG filament based on talking to people I know who have 3D printers.  I got some Creality stuff, again because it was cheap and on Amazon.  To hold me over until my QIDI filaments arrive.  Mainly just got the QIDI stuff because I knew it would work well out of the box with their box and printer obviously.  I also did order a roll of ASA simply because the top needs a riser to keep the filament tube from rubbing.  Based on the Bambus at work this isn't a QIDI problem but a common 3D printer manufacturer oversight or cheap out I'm guessing.
 
@@ -43,6 +43,8 @@ Some isopropyl alcohol just to clean the plate.  Also some glue sticks but so fa
 The QIDI Q2 is a nice value printer I feel.  But I'm not sure I would recommend it to most people.  It was hard to get going because their tech kind of sucks.  Like they rely heavily on their website which makes sense except it simply couldn't handle the load on Christmas.  Like I couldn't even use the phone app for basically anything (even the webcam in the printer).
 
 Shout out to OrcaSlicer for making it possible for me to print something that wasn't on the printer when it was shipped.  Which is also nice because QIDI doesn't have the biggest 3D print sharing platform.  I believe you can import from other sites but it's not going to be like Bambu where you can probably find the majority of things.
+
+I would say it's for anyone who is open to tinkering a little bit.  If you need plug and play, only using community 3D prints and only using QIDI software, you may struggle.
 
 {{ <site.img src="first_print.webp" alt="My first 3D print, a small black Voron cube, sitting on the print bed of the QIDI Q2." caption="Voron Cube" /> }}
 
